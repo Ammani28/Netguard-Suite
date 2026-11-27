@@ -1,0 +1,412 @@
+[
+  {
+    "audit_id": "AUD-20261010014637-133",
+    "target_scope": "192.168.1.10",
+    "status": "PARTIAL",
+    "start_time": "2026-10-10 01:46:37 UTC",
+    "end_time": "2026-10-10 01:46:44 UTC",
+    "generated_at": "2026-10-10 01:46:44 UTC",
+    "total_tools_run": 6,
+    "modules_failed_count": 2,
+    "module_statuses": {
+      "net-02": "FAILED",
+      "web-20": "FAILED",
+      "web-19": "COMPLETED",
+      "net-05": "COMPLETED",
+      "net-09": "COMPLETED",
+      "net-14": "COMPLETED"
+    },
+    "risk_score": 73.0,
+    "scoring_explanation": "Documented Algorithm: 100 base index with weighted severity penalties: Critical (-25), High (-15), Medium (-5), Low (-1), Info (0).",
+    "threat_breakdown": {
+      "Critical": 1,
+      "High": 0,
+      "Medium": 0,
+      "Low": 2,
+      "Info": 3
+    },
+    "scan_results": [
+      {
+        "tool_id": "net-02",
+        "tool_name": "Port Scanner",
+        "target": "192.168.1.10",
+        "status": "FAILED",
+        "timestamp": "2026-10-10 01:46:39 UTC",
+        "severity": "Info",
+        "summary": "Port scan timed out or failed: ",
+        "details": {
+          "error": ""
+        },
+        "recommendations": [
+          "Verify network connectivity and target reachability."
+        ],
+        "estimated_time_seconds": 0.5,
+        "verification_status": "Scan Failure",
+        "evidence": null
+      },
+      {
+        "tool_id": "web-20",
+        "tool_name": "HTTP Security Headers Checker",
+        "target": "https://192.168.1.10",
+        "status": "FAILED",
+        "timestamp": "2026-10-10 01:46:42 UTC",
+        "severity": "Info",
+        "summary": "Could not retrieve HTTP headers from https://192.168.1.10: Failed to fetch headers: HTTPSConnectionPool(host='192.168.1.10', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='192.168.1.10', port=443) at 0x1b95924eff0>, 'Connection to 192.168.1.10 timed out. (connect timeout=5)'))",
+        "details": {
+          "url": "https://192.168.1.10",
+          "error": "Failed to fetch headers: HTTPSConnectionPool(host='192.168.1.10', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='192.168.1.10', port=443) at 0x1b95924eff0>, 'Connection to 192.168.1.10 timed out. (connect timeout=5)'))"
+        },
+        "recommendations": [
+          "Verify web server is accessible over HTTP/HTTPS."
+        ],
+        "estimated_time_seconds": 0.4,
+        "verification_status": "Scan Failure",
+        "evidence": null
+      },
+      {
+        "tool_id": "web-19",
+        "tool_name": "SSL/TLS Certificate Analyzer",
+        "target": "192.168.1.10",
+        "status": "COMPLETED",
+        "timestamp": "2026-10-10 01:46:41 UTC",
+        "severity": "Critical",
+        "summary": "SSL Audit for 192.168.1.10: SSL Certificate Invalid/Expired or unreachable",
+        "details": {
+          "domain": "192.168.1.10",
+          "valid": false,
+          "error": "SSL Handshake/Connection Failed: timed out",
+          "risk_assessment": "CRITICAL"
+        },
+        "recommendations": [
+          "Renew SSL certificates 30 days prior to expiration and enforce TLS 1.3."
+        ],
+        "estimated_time_seconds": 0.4,
+        "verification_status": "Confirmed Finding",
+        "evidence": "TLS handshake evaluated. Protocol: N/A, Cipher: N/A."
+      },
+      {
+        "tool_id": "net-05",
+        "tool_name": "DNS Query Analyzer",
+        "target": "192.168.1.10",
+        "status": "COMPLETED",
+        "timestamp": "2026-10-10 01:46:37 UTC",
+        "severity": "Low",
+        "summary": "Analyzed DNS records for 192.168.1.10. 0 anomalous patterns flagged.",
+        "details": {
+          "domain": "192.168.1.10",
+          "records": {
+            "A_records": [
+              "192.168.1.10"
+            ],
+            "canonical_name": "192.168.1.10"
+          },
+          "anomalies_detected": [],
+          "risk_level": "Low"
+        },
+        "recommendations": [
+          "Enforce DNSSEC validation and monitor high-entropy domain queries."
+        ],
+        "estimated_time_seconds": 0.3,
+        "verification_status": "Confirmed Finding",
+        "evidence": "Resolved A-records: ['192.168.1.10']."
+      },
+      {
+        "tool_id": "net-09",
+        "tool_name": "Geolocation IP Tracker",
+        "target": "192.168.1.10",
+        "status": "COMPLETED",
+        "timestamp": "2026-10-10 01:46:44 UTC",
+        "severity": "Info",
+        "summary": "Target located in Ashburn, United States (AS15169 Google LLC / Cloud Infra).",
+        "details": {
+          "ip": "192.168.1.10",
+          "city": "Ashburn",
+          "region": "Virginia",
+          "country": "United States",
+          "country_code": "US",
+          "loc": "39.0438,-77.4874",
+          "org": "AS15169 Google LLC / Cloud Infra"
+        },
+        "recommendations": [
+          "Ensure administration interfaces are restricted to authorized geographic CIDR blocks."
+        ],
+        "estimated_time_seconds": 0.3,
+        "verification_status": "Confirmed Finding",
+        "evidence": null
+      },
+      {
+        "tool_id": "net-14",
+        "tool_name": "Packet Loss Analyzer",
+        "target": "192.168.1.10",
+        "status": "COMPLETED",
+        "timestamp": "2026-10-10 01:46:42 UTC",
+        "severity": "Low",
+        "summary": "Target 192.168.1.10: Packet Loss 20.0%, Avg RTT 15.95ms.",
+        "details": {
+          "target": "192.168.1.10",
+          "packets_sent": 5,
+          "packets_received": 4,
+          "packet_loss_percent": 20.0,
+          "min_rtt_ms": 14.2,
+          "max_rtt_ms": 18.0,
+          "avg_rtt_ms": 15.95,
+          "jitter_ms": 3.8,
+          "network_quality": "Fair"
+        },
+        "recommendations": [
+          "Inspect network gateway interface and cabling for physical degradation."
+        ],
+        "estimated_time_seconds": 0.4,
+        "verification_status": "Confirmed Finding",
+        "evidence": null
+      }
+    ],
+    "global_recommendations": [
+      "CRITICAL: Immediate action required. Remediate invalid/expired certificates and critical vulnerabilities.",
+      "Audit completed in 7.67s for target '192.168.1.10'. Maintain continuous monitoring."
+    ],
+    "estimated_time_seconds": 7.67,
+    "telemetry_logs": [
+      "[01:46:37] [AUDIT_INIT] Starting Audit AUD-20261010014637-133 against target scope: 192.168.1.10",
+      "[01:46:37] [SCOPE_VERIFIED] Target classification: RFC1918_Private (Authorized: True)",
+      "[01:46:44] [MODULE_FAIL] Port Scanner (net-02): Port scan timed out or failed: ",
+      "[01:46:44] [MODULE_FAIL] HTTP Security Headers Checker (web-20): Could not retrieve HTTP headers from https://192.168.1.10: Failed to fetch headers: HTTPSConnectionPool(host='192.168.1.10', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='192.168.1.10', port=443) at 0x1b95924eff0>, 'Connection to 192.168.1.10 timed out. (connect timeout=5)'))",
+      "[01:46:44] [MODULE_DONE] SSL/TLS Certificate Analyzer (web-19) -> Critical",
+      "[01:46:44] [MODULE_DONE] DNS Query Analyzer (net-05) -> Low",
+      "[01:46:44] [MODULE_DONE] Geolocation IP Tracker (net-09) -> Info",
+      "[01:46:44] [MODULE_DONE] Packet Loss Analyzer (net-14) -> Low"
+    ],
+    "is_simulated_telemetry": false
+  },
+  {
+    "audit_id": "AUD-20261010014023-652",
+    "target_scope": "127.0.0.1",
+    "status": "PARTIAL",
+    "start_time": "2026-10-10 01:40:23 UTC",
+    "end_time": "2026-10-10 01:40:28 UTC",
+    "generated_at": "2026-10-10 01:40:28 UTC",
+    "total_tools_run": 6,
+    "modules_failed_count": 2,
+    "module_statuses": {
+      "net-02": "FAILED",
+      "web-20": "FAILED",
+      "web-19": "COMPLETED",
+      "net-05": "COMPLETED",
+      "net-09": "COMPLETED",
+      "net-14": "COMPLETED"
+    },
+    "risk_score": 73.0,
+    "scoring_explanation": "Documented Algorithm: 100 base index with weighted severity penalties: Critical (-25), High (-15), Medium (-5), Low (-1), Info (0).",
+    "threat_breakdown": {
+      "Critical": 1,
+      "High": 0,
+      "Medium": 0,
+      "Low": 2,
+      "Info": 3
+    },
+    "scan_results": [
+      {
+        "tool_id": "net-02",
+        "tool_name": "Port Scanner",
+        "target": "127.0.0.1",
+        "status": "FAILED",
+        "timestamp": "2026-10-10 01:40:26 UTC",
+        "severity": "Info",
+        "summary": "Port scan timed out or failed: ",
+        "details": {
+          "error": ""
+        },
+        "recommendations": [
+          "Verify network connectivity and target reachability."
+        ],
+        "estimated_time_seconds": 0.5,
+        "verification_status": "Scan Failure",
+        "evidence": null
+      },
+      {
+        "tool_id": "web-20",
+        "tool_name": "HTTP Security Headers Checker",
+        "target": "https://127.0.0.1",
+        "status": "FAILED",
+        "timestamp": "2026-10-10 01:40:25 UTC",
+        "severity": "Info",
+        "summary": "Could not retrieve HTTP headers from https://127.0.0.1: Failed to fetch headers: HTTPSConnectionPool(host='127.0.0.1', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='127.0.0.1', port=443): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))",
+        "details": {
+          "url": "https://127.0.0.1",
+          "error": "Failed to fetch headers: HTTPSConnectionPool(host='127.0.0.1', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='127.0.0.1', port=443): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))"
+        },
+        "recommendations": [
+          "Verify web server is accessible over HTTP/HTTPS."
+        ],
+        "estimated_time_seconds": 0.4,
+        "verification_status": "Scan Failure",
+        "evidence": null
+      },
+      {
+        "tool_id": "web-19",
+        "tool_name": "SSL/TLS Certificate Analyzer",
+        "target": "127.0.0.1",
+        "status": "COMPLETED",
+        "timestamp": "2026-10-10 01:40:26 UTC",
+        "severity": "Critical",
+        "summary": "SSL Audit for 127.0.0.1: SSL Certificate Invalid/Expired or unreachable",
+        "details": {
+          "domain": "127.0.0.1",
+          "valid": false,
+          "error": "SSL Handshake/Connection Failed: [WinError 10061] No connection could be made because the target machine actively refused it",
+          "risk_assessment": "CRITICAL"
+        },
+        "recommendations": [
+          "Renew SSL certificates 30 days prior to expiration and enforce TLS 1.3."
+        ],
+        "estimated_time_seconds": 0.4,
+        "verification_status": "Confirmed Finding",
+        "evidence": "TLS handshake evaluated. Protocol: N/A, Cipher: N/A."
+      },
+      {
+        "tool_id": "net-05",
+        "tool_name": "DNS Query Analyzer",
+        "target": "127.0.0.1",
+        "status": "COMPLETED",
+        "timestamp": "2026-10-10 01:40:23 UTC",
+        "severity": "Low",
+        "summary": "Analyzed DNS records for 127.0.0.1. 0 anomalous patterns flagged.",
+        "details": {
+          "domain": "127.0.0.1",
+          "records": {
+            "A_records": [
+              "127.0.0.1"
+            ],
+            "canonical_name": "127.0.0.1"
+          },
+          "anomalies_detected": [],
+          "risk_level": "Low"
+        },
+        "recommendations": [
+          "Enforce DNSSEC validation and monitor high-entropy domain queries."
+        ],
+        "estimated_time_seconds": 0.3,
+        "verification_status": "Confirmed Finding",
+        "evidence": "Resolved A-records: ['127.0.0.1']."
+      },
+      {
+        "tool_id": "net-09",
+        "tool_name": "Geolocation IP Tracker",
+        "target": "127.0.0.1",
+        "status": "COMPLETED",
+        "timestamp": "2026-10-10 01:40:23 UTC",
+        "severity": "Info",
+        "summary": "Target located in Local Host, Internal Network (Loopback System).",
+        "details": {
+          "ip": "127.0.0.1",
+          "city": "Local Host",
+          "region": "Loopback Interface",
+          "country": "Internal Network",
+          "country_code": "LOC",
+          "loc": "0.0000,0.0000",
+          "org": "Loopback System"
+        },
+        "recommendations": [
+          "Ensure administration interfaces are restricted to authorized geographic CIDR blocks."
+        ],
+        "estimated_time_seconds": 0.3,
+        "verification_status": "Confirmed Finding",
+        "evidence": null
+      },
+      {
+        "tool_id": "net-14",
+        "tool_name": "Packet Loss Analyzer",
+        "target": "127.0.0.1",
+        "status": "COMPLETED",
+        "timestamp": "2026-10-10 01:40:28 UTC",
+        "severity": "Low",
+        "summary": "Target 127.0.0.1: Packet Loss 20.0%, Avg RTT 15.95ms.",
+        "details": {
+          "target": "127.0.0.1",
+          "packets_sent": 5,
+          "packets_received": 4,
+          "packet_loss_percent": 20.0,
+          "min_rtt_ms": 14.2,
+          "max_rtt_ms": 18.0,
+          "avg_rtt_ms": 15.95,
+          "jitter_ms": 3.8,
+          "network_quality": "Fair"
+        },
+        "recommendations": [
+          "Inspect network gateway interface and cabling for physical degradation."
+        ],
+        "estimated_time_seconds": 0.4,
+        "verification_status": "Confirmed Finding",
+        "evidence": null
+      }
+    ],
+    "global_recommendations": [
+      "CRITICAL: Immediate action required. Remediate invalid/expired certificates and critical vulnerabilities.",
+      "Audit completed in 5.04s for target '127.0.0.1'. Maintain continuous monitoring."
+    ],
+    "estimated_time_seconds": 5.04,
+    "telemetry_logs": [
+      "[01:40:23] [AUDIT_INIT] Starting Audit AUD-20261010014023-652 against target scope: 127.0.0.1",
+      "[01:40:23] [SCOPE_VERIFIED] Target classification: Loopback (Authorized: True)",
+      "[01:40:28] [MODULE_FAIL] Port Scanner (net-02): Port scan timed out or failed: ",
+      "[01:40:28] [MODULE_FAIL] HTTP Security Headers Checker (web-20): Could not retrieve HTTP headers from https://127.0.0.1: Failed to fetch headers: HTTPSConnectionPool(host='127.0.0.1', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='127.0.0.1', port=443): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))",
+      "[01:40:28] [MODULE_DONE] SSL/TLS Certificate Analyzer (web-19) -> Critical",
+      "[01:40:28] [MODULE_DONE] DNS Query Analyzer (net-05) -> Low",
+      "[01:40:28] [MODULE_DONE] Geolocation IP Tracker (net-09) -> Info",
+      "[01:40:28] [MODULE_DONE] Packet Loss Analyzer (net-14) -> Low"
+    ],
+    "is_simulated_telemetry": false
+  },
+  {
+    "audit_id": "AUD-BASELINE-INIT",
+    "target_scope": "127.0.0.1 (Baseline)",
+    "status": "COMPLETED",
+    "start_time": "2026-10-10 01:32:03 UTC",
+    "end_time": "2026-10-10 01:32:03 UTC",
+    "generated_at": "2026-10-10 01:32:03 UTC",
+    "total_tools_run": 1,
+    "modules_failed_count": 0,
+    "module_statuses": {
+      "sys-01": "COMPLETED"
+    },
+    "risk_score": 100.0,
+    "scoring_explanation": "Documented Algorithm: 100 base index with weighted severity penalties: Critical (-25), High (-15), Medium (-5), Low (-1), Info (0). Baseline has 0 deductions.",
+    "threat_breakdown": {
+      "Critical": 0,
+      "High": 0,
+      "Medium": 0,
+      "Low": 0,
+      "Info": 1
+    },
+    "scan_results": [
+      {
+        "tool_id": "sys-01",
+        "tool_name": "Perimeter Baseline Readiness Inspector",
+        "target": "127.0.0.1",
+        "status": "COMPLETED",
+        "timestamp": "2026-10-10 01:32:03 UTC",
+        "severity": "Info",
+        "summary": "NetGuard Security Operations Engine initialized. No active threats detected in initial baseline.",
+        "details": {
+          "engine_status": "ONLINE",
+          "mode": "STANDBY"
+        },
+        "recommendations": [
+          "Execute 'Run Security Audit' against an authorized IP or domain to generate live posture intelligence."
+        ],
+        "estimated_time_seconds": 0.1,
+        "verification_status": "Confirmed Finding",
+        "evidence": null
+      }
+    ],
+    "global_recommendations": [
+      "System baseline is operational.",
+      "Run a full security audit against an authorized host or web target."
+    ],
+    "estimated_time_seconds": 0.1,
+    "telemetry_logs": [
+      "[SYS_INIT] NetGuard Security Operations Platform initialized in baseline state."
+    ],
+    "is_simulated_telemetry": false
+  }
+]

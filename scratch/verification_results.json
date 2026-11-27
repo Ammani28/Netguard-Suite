@@ -1,0 +1,561 @@
+{
+  "modules": [
+    {
+      "num": 1,
+      "tool_id": "net-01",
+      "name": "Network Packet Sniffer",
+      "status": "BLOCKED",
+      "http_status": 200,
+      "elapsed": 0.009,
+      "evidence": "Prerequisite checked: Raw packet capture requires Npcap NDIS kernel driver or elevated Administrator privileges on Windows. (Captured: 0, Npcap: None)",
+      "data_source": "OS_TELEMETRY",
+      "summary": "Packet Sniffing Offline: Windows Layer 2/3 packet capture requires Npcap NDIS driver or Administrator privileges. Zero synthetic frames generated."
+    },
+    {
+      "num": 2,
+      "tool_id": "net-02",
+      "name": "Port Scanner",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.38,
+      "evidence": "Live port scan: 6 ports scanned on 127.0.0.1, 1 open ([8000])",
+      "data_source": "LIVE",
+      "summary": "Scanned 6 ports on 127.0.0.1: 1 OPEN, 0 CLOSED, 5 FILTERED."
+    },
+    {
+      "num": 3,
+      "tool_id": "net-03",
+      "name": "Network IDS",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.005,
+      "evidence": "Signature evaluation: 3 alert signatures matched (Data source: SIMULATED_DEMO)",
+      "data_source": "SIMULATED_DEMO",
+      "summary": "[SIMULATED_DEMO] Matched 3 security signatures against local detection database."
+    },
+    {
+      "num": 4,
+      "tool_id": "net-04",
+      "name": "ARP Spoofing Detector",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.138,
+      "evidence": "Kernel ARP table: 2 IP-MAC bindings parsed on interface 172.16.63.143",
+      "data_source": "OS_TELEMETRY",
+      "summary": "Kernel ARP table inspection tracked 2 active bindings on 172.16.63.143. 0 duplicate MAC poisoning conflicts detected."
+    },
+    {
+      "num": 5,
+      "tool_id": "net-05",
+      "name": "DNS Query Analyzer",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 2.195,
+      "evidence": "DNS resolution: Resolved A-records ['127.0.0.1']",
+      "data_source": "LIVE",
+      "summary": "Live DNS query for localhost: resolved 1 A-records. 0 anomalous patterns flagged."
+    },
+    {
+      "num": 6,
+      "tool_id": "net-06",
+      "name": "Ping Sweep Tool",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.33,
+      "evidence": "ICMP sweep: 1/1 live hosts discovered on subnet",
+      "data_source": "LIVE",
+      "summary": "ICMP echo sweep discovered 1 active responsive hosts out of 1 probed on subnet 127.0.0.1/32."
+    },
+    {
+      "num": 7,
+      "tool_id": "net-07",
+      "name": "MAC Address Lookup",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.049,
+      "evidence": "OUI resolution: None mapped to 'Cisco Systems, Inc.'",
+      "data_source": "STATIC_ANALYSIS",
+      "summary": "MAC 00:1E:10:AB:CD:EF resolved to IEEE OUI vendor: Cisco Systems, Inc.."
+    },
+    {
+      "num": 8,
+      "tool_id": "net-08",
+      "name": "Network Bandwidth Monitor",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.136,
+      "evidence": "psutil I/O telemetry: Sent 1254.83MB, Recv 757.82MB across 2 active adapters",
+      "data_source": "OS_TELEMETRY",
+      "summary": "Host I/O: Sent 1254.83 MB, Received 757.82 MB across 2 active interfaces."
+    },
+    {
+      "num": 9,
+      "tool_id": "net-09",
+      "name": "Geolocation IP Tracker",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.006,
+      "evidence": "IP Classification: None identified as Private Loopback (None)",
+      "data_source": "STATIC_ANALYSIS",
+      "summary": "Target 127.0.0.1 mapped to Loopback Host, Internal Loopback (Loopback Interface). Scope: Private Loopback."
+    },
+    {
+      "num": 10,
+      "tool_id": "net-10",
+      "name": "DDoS Attack Simulator",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.007,
+      "evidence": "Mathematical load model: 5000 PPS vs 3000 PPS threshold (ENGAGED_SYN_COOKIE_SCRUBBING)",
+      "data_source": "EDUCATIONAL_MODEL",
+      "summary": "[EDUCATIONAL_MODEL] Mathematical traffic model for 5000 PPS. Mitigation threshold: 3000 PPS (ENGAGED_SYN_COOKIE_SCRUBBING)."
+    },
+    {
+      "num": 11,
+      "tool_id": "net-11",
+      "name": "WiFi Network Analyzer",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.585,
+      "evidence": "netsh wlan telemetry: Status CONNECTED, 1 access points discovered",
+      "data_source": "OS_TELEMETRY",
+      "summary": "WLAN adapter state: CONNECTED. Discovered 1 visible access points (0 unencrypted/open)."
+    },
+    {
+      "num": 12,
+      "tool_id": "net-12",
+      "name": "TCP/IP Protocol Analyzer",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.005,
+      "evidence": "RFC 793 protocol engine: Verified 3-way handshake flags None",
+      "data_source": "PROTOCOL_SPECIFICATION",
+      "summary": "[PROTOCOL_SPECIFICATION] RFC 793 TCP 3-way handshake sequence and header breakdown for 127.0.0.1."
+    },
+    {
+      "num": 13,
+      "tool_id": "net-13",
+      "name": "Network Topology Mapper",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.217,
+      "evidence": "Route & ARP topology: Mapped 3 network nodes with 2 interconnects",
+      "data_source": "OS_TELEMETRY",
+      "summary": "Real topology discovery mapped 3 nodes (Host, Gateway, Discovered LAN devices) with 2 interconnect links."
+    },
+    {
+      "num": 14,
+      "tool_id": "net-14",
+      "name": "Packet Loss Analyzer",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 4.083,
+      "evidence": "ICMP loss probe: 0.0% packet loss, 1.0ms RTT, 0.0ms jitter",
+      "data_source": "LIVE",
+      "summary": "ICMP probing for 127.0.0.1: 5/5 packets received (0.0% loss), Avg RTT: 1.0ms, Jitter: 0.0ms."
+    },
+    {
+      "num": 15,
+      "tool_id": "net-15",
+      "name": "VPN Connection Monitor",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.04,
+      "evidence": "Interface audit: VPN active: False, virtual interfaces detected: 0",
+      "data_source": "OS_TELEMETRY",
+      "summary": "VPN Status: Direct Unencrypted Connection. Detected virtual adapters: 0."
+    },
+    {
+      "num": 16,
+      "tool_id": "web-16",
+      "name": "SQL Injection Scanner",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.006,
+      "evidence": "SQL syntax analysis: Vulnerable pattern detected: True (Payload: 'None')",
+      "data_source": "STATIC_ANALYSIS",
+      "summary": "SQLi Audit: Dangerous SQL syntax injection signature detected!"
+    },
+    {
+      "num": 17,
+      "tool_id": "web-17",
+      "name": "XSS Detector",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.004,
+      "evidence": "DOM script heuristics: XSS detected: True (None)",
+      "data_source": "STATIC_ANALYSIS",
+      "summary": "XSS Audit: Unsanitized JavaScript / executable DOM tag detected!"
+    },
+    {
+      "num": 18,
+      "tool_id": "web-18",
+      "name": "CSRF Token Validator",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.023,
+      "evidence": "DOM form audit: 1 forms analyzed, Protected: False",
+      "data_source": "STATIC_ANALYSIS",
+      "summary": "CSRF Audit: Analyzed 1 form(s). 1 form(s) missing anti-forgery tokens."
+    },
+    {
+      "num": 19,
+      "tool_id": "web-19",
+      "name": "SSL/TLS Cert Analyzer",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 2.267,
+      "evidence": "SSL handshake: Valid: False, Status: CRITICAL",
+      "data_source": "LIVE",
+      "summary": "SSL/TLS Validation for localhost: SSL Handshake/Connection Failed: [WinError 10061] No connection could be made because the target machine actively refused it."
+    },
+    {
+      "num": 20,
+      "tool_id": "web-20",
+      "name": "Security Headers Checker",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.009,
+      "evidence": "Live header audit: Score 0.0/100, 6 critical headers missing on http://localhost:8000",
+      "data_source": "LIVE",
+      "summary": "Header Security Score: 0.0/100 (6 missing critical security headers on http://localhost:8000)."
+    },
+    {
+      "num": 21,
+      "tool_id": "web-21",
+      "name": "Ethical Web Scraper",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.013,
+      "evidence": "Robots & metadata: robots.txt present: False, Page title: 'No Title Found'",
+      "data_source": "LIVE",
+      "summary": "Site metadata inspection for http://localhost:8000. Robots.txt: NOT FOUND."
+    },
+    {
+      "num": 22,
+      "tool_id": "web-22",
+      "name": "API Rate Limiting Tester",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.232,
+      "evidence": "Bounded rate limit test: 5 burst requests evaluated, Verdict: UNPROTECTED_NO_RATE_LIMIT",
+      "data_source": "LIVE",
+      "summary": "API Rate Limiting Audit: Target http://localhost:8000/api/system/status is UNPROTECTED_NO_RATE_LIMIT (5 burst requests evaluated)."
+    },
+    {
+      "num": 23,
+      "tool_id": "web-23",
+      "name": "OWASP Top 10 Scanner",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.173,
+      "evidence": "Dynamic OWASP Top 10: Score 71.0/100 (Grade: C), 10 categories evaluated dynamically",
+      "data_source": "LIVE",
+      "summary": "Live OWASP Security Posture for http://localhost:8000: 71.0/100 (Grade: C). Derived from live endpoint telemetry."
+    },
+    {
+      "num": 24,
+      "tool_id": "web-24",
+      "name": "Cookie Security Analyzer",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.022,
+      "evidence": "Cookie jar audit: 0 session cookies evaluated",
+      "data_source": "LIVE",
+      "summary": "Cookie Security Audit for http://localhost:8000: Tracked 0 cookies. 0 cookies missing HttpOnly / Secure / SameSite directives."
+    },
+    {
+      "num": 25,
+      "tool_id": "web-25",
+      "name": "File Upload Validator",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.009,
+      "evidence": "File boundary audit: Verdict 'REJECT', Double extension: True",
+      "data_source": "STATIC_ANALYSIS",
+      "summary": "File Upload Boundary Audit for 'payload.php.exe': Verdict REJECT (MIME: application/x-dosexec)."
+    },
+    {
+      "num": 26,
+      "tool_id": "web-26",
+      "name": "Broken Authentication Tester",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.005,
+      "evidence": "Auth policy audit: Shannon entropy 1.58 bits, Weak password: True",
+      "data_source": "STATIC_ANALYSIS",
+      "summary": "Authentication Audit: Token Shannon Entropy 1.58 bits. Weak credentials or low entropy token flagged!"
+    },
+    {
+      "num": 27,
+      "tool_id": "web-27",
+      "name": "Insecure Deserialization Detector",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.005,
+      "evidence": "Bytecode inspection: Deserialization detected: True, Signatures: ['Python Pickle Magic Bytes']",
+      "data_source": "STATIC_ANALYSIS",
+      "summary": "Deserialization Audit: Dangerous native serialized magic bytes detected (Python Pickle Magic Bytes)!"
+    },
+    {
+      "num": 28,
+      "tool_id": "web-28",
+      "name": "XXE Scanner",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.004,
+      "evidence": "XML DTD parser: XXE vulnerability detected: True",
+      "data_source": "STATIC_ANALYSIS",
+      "summary": "XXE Audit: Unsafe External DTD / SYSTEM entity reference detected in XML payload!"
+    },
+    {
+      "num": 29,
+      "tool_id": "web-29",
+      "name": "Open Redirect Detector",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.005,
+      "evidence": "Parameter audit: Open redirect detected: True, Params: [{'parameter': 'dest', 'target_value': 'https://malicious.org'}]",
+      "data_source": "LIVE",
+      "summary": "Open Redirect Audit: Unvalidated external redirection parameter detected!"
+    },
+    {
+      "num": 30,
+      "tool_id": "web-30",
+      "name": "Subdomain Enumerator",
+      "status": "PASS",
+      "http_status": 200,
+      "elapsed": 0.025,
+      "evidence": "DNS prefix queries: 12 subdomains discovered on target 'localhost'",
+      "data_source": "LIVE",
+      "summary": "Subdomain Enumeration for localhost: Discovered 12 active subdomains out of 12 tested."
+    }
+  ],
+  "system_status": {
+    "status": "OPERATIONAL",
+    "system_title": "NetGuard Suite - Cyber Operations Platform",
+    "version": "1.0.0",
+    "server_time": "2026-10-10 03:54:31 UTC",
+    "uptime_seconds": 3344.5,
+    "python_version": "3.12.10",
+    "scapy_installed": true,
+    "npcap_installed": false,
+    "admin_privileges": false,
+    "live_network_active": true,
+    "authorized_scopes": [
+      "127.0.0.1",
+      "::1",
+      "localhost",
+      "192.168.1.0/24",
+      "192.168.0.0/16",
+      "10.0.0.0/8",
+      "172.16.0.0/12",
+      "example.com",
+      "httpbin.org",
+      "scanme.nmap.org"
+    ],
+    "total_modules": 30,
+    "modules_operational": 29
+  },
+  "audit_result": {
+    "audit_id": "AUD-20261010035431-952",
+    "target_scope": "127.0.0.1",
+    "status": "PARTIAL",
+    "start_time": "2026-10-10 03:54:31 UTC",
+    "end_time": "2026-10-10 03:54:36 UTC",
+    "generated_at": "2026-10-10 03:54:36 UTC",
+    "total_tools_run": 6,
+    "modules_failed_count": 2,
+    "module_statuses": {
+      "net-02": "FAILED",
+      "web-20": "FAILED",
+      "web-19": "COMPLETED",
+      "net-05": "COMPLETED",
+      "net-09": "COMPLETED",
+      "net-14": "COMPLETED"
+    },
+    "risk_score": 74.0,
+    "scoring_explanation": "Documented Algorithm: 100 base index with weighted severity penalties: Critical (-25), High (-15), Medium (-5), Low (-1), Info (0).",
+    "threat_breakdown": {
+      "Critical": 1,
+      "High": 0,
+      "Medium": 0,
+      "Low": 1,
+      "Info": 4
+    },
+    "scan_results": [
+      {
+        "tool_id": "net-02",
+        "tool_name": "Port Scanner",
+        "target": "127.0.0.1",
+        "status": "FAILED",
+        "timestamp": "2026-10-10 03:54:34 UTC",
+        "severity": "Info",
+        "summary": "Port scan timed out or failed: ",
+        "details": {
+          "error": ""
+        },
+        "recommendations": [
+          "Verify network connectivity and target reachability."
+        ],
+        "estimated_time_seconds": 0.5,
+        "verification_status": "Scan Failure",
+        "evidence": null,
+        "data_source": "LIVE",
+        "confidence": "HIGH"
+      },
+      {
+        "tool_id": "web-20",
+        "tool_name": "HTTP Security Headers Checker",
+        "target": "https://127.0.0.1",
+        "status": "FAILED",
+        "timestamp": "2026-10-10 03:54:33 UTC",
+        "severity": "Info",
+        "summary": "Could not retrieve HTTP headers from https://127.0.0.1: Failed to fetch headers: HTTPSConnectionPool(host='127.0.0.1', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='127.0.0.1', port=443): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))",
+        "details": {
+          "url": "https://127.0.0.1",
+          "error": "Failed to fetch headers: HTTPSConnectionPool(host='127.0.0.1', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='127.0.0.1', port=443): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))"
+        },
+        "recommendations": [
+          "Verify web server is accessible over HTTP/HTTPS."
+        ],
+        "estimated_time_seconds": 0.4,
+        "verification_status": "Scan Failure",
+        "evidence": null,
+        "data_source": "LIVE",
+        "confidence": "HIGH"
+      },
+      {
+        "tool_id": "web-19",
+        "tool_name": "SSL/TLS Certificate Analyzer",
+        "target": "127.0.0.1",
+        "status": "COMPLETED",
+        "timestamp": "2026-10-10 03:54:33 UTC",
+        "severity": "Critical",
+        "summary": "SSL Audit for 127.0.0.1: SSL Certificate Invalid/Expired or unreachable",
+        "details": {
+          "domain": "127.0.0.1",
+          "valid": false,
+          "error": "SSL Handshake/Connection Failed: [WinError 10061] No connection could be made because the target machine actively refused it",
+          "risk_assessment": "CRITICAL"
+        },
+        "recommendations": [
+          "Renew SSL certificates 30 days prior to expiration and enforce TLS 1.3."
+        ],
+        "estimated_time_seconds": 0.4,
+        "verification_status": "Confirmed Finding",
+        "evidence": "TLS handshake evaluated. Protocol: N/A, Cipher: N/A.",
+        "data_source": "LIVE",
+        "confidence": "HIGH"
+      },
+      {
+        "tool_id": "net-05",
+        "tool_name": "DNS Query Analyzer",
+        "target": "127.0.0.1",
+        "status": "COMPLETED",
+        "timestamp": "2026-10-10 03:54:33 UTC",
+        "severity": "Low",
+        "summary": "Analyzed DNS records for 127.0.0.1. 0 anomalous patterns flagged.",
+        "details": {
+          "domain": "127.0.0.1",
+          "records": {
+            "A_records": [
+              "127.0.0.1"
+            ],
+            "canonical_name": "127.0.0.1"
+          },
+          "anomalies_detected": [],
+          "risk_level": "Low",
+          "data_source": "LIVE",
+          "confidence": "HIGH"
+        },
+        "recommendations": [
+          "Enforce DNSSEC validation and monitor high-entropy domain queries."
+        ],
+        "estimated_time_seconds": 0.3,
+        "verification_status": "Confirmed Finding",
+        "evidence": "Resolved A-records: ['127.0.0.1'].",
+        "data_source": "LIVE",
+        "confidence": "HIGH"
+      },
+      {
+        "tool_id": "net-09",
+        "tool_name": "Geolocation IP Tracker",
+        "target": "127.0.0.1",
+        "status": "COMPLETED",
+        "timestamp": "2026-10-10 03:54:31 UTC",
+        "severity": "Info",
+        "summary": "Target located in Loopback Host, Internal Loopback (Loopback Interface).",
+        "details": {
+          "ip": "127.0.0.1",
+          "city": "Loopback Host",
+          "region": "Local Machine",
+          "country": "Internal Loopback",
+          "country_code": "LOC",
+          "loc": "0.0000,0.0000",
+          "org": "Loopback Interface",
+          "scope": "Private Loopback",
+          "data_source": "STATIC_ANALYSIS",
+          "confidence": "HIGH"
+        },
+        "recommendations": [
+          "Ensure administration interfaces are restricted to authorized geographic CIDR blocks."
+        ],
+        "estimated_time_seconds": 0.3,
+        "verification_status": "Confirmed Finding",
+        "evidence": null,
+        "data_source": "LIVE",
+        "confidence": "HIGH"
+      },
+      {
+        "tool_id": "net-14",
+        "tool_name": "Packet Loss Analyzer",
+        "target": "127.0.0.1",
+        "status": "COMPLETED",
+        "timestamp": "2026-10-10 03:54:36 UTC",
+        "severity": "Info",
+        "summary": "Target 127.0.0.1: Packet Loss 0.0%, Avg RTT 1.0ms.",
+        "details": {
+          "target": "127.0.0.1",
+          "resolved_ip": "127.0.0.1",
+          "packets_sent": 5,
+          "packets_received": 5,
+          "packet_loss_percent": 0.0,
+          "min_rtt_ms": 1.0,
+          "max_rtt_ms": 1.0,
+          "avg_rtt_ms": 1.0,
+          "jitter_ms": 0.0,
+          "network_quality": "Excellent",
+          "data_source": "LIVE",
+          "confidence": "HIGH"
+        },
+        "recommendations": [
+          "Inspect network gateway interface and cabling for physical degradation."
+        ],
+        "estimated_time_seconds": 0.4,
+        "verification_status": "Confirmed Finding",
+        "evidence": null,
+        "data_source": "LIVE",
+        "confidence": "HIGH"
+      }
+    ],
+    "global_recommendations": [
+      "CRITICAL: Immediate action required. Remediate invalid/expired certificates and critical vulnerabilities.",
+      "Audit completed in 4.27s for target '127.0.0.1'. Maintain continuous monitoring."
+    ],
+    "estimated_time_seconds": 4.27,
+    "telemetry_logs": [
+      "[03:54:31] [AUDIT_INIT] Starting Audit AUD-20261010035431-952 against target scope: 127.0.0.1",
+      "[03:54:31] [SCOPE_VERIFIED] Target classification: Loopback (Authorized: True)",
+      "[03:54:36] [MODULE_FAIL] Port Scanner (net-02): Port scan timed out or failed: ",
+      "[03:54:36] [MODULE_FAIL] HTTP Security Headers Checker (web-20): Could not retrieve HTTP headers from https://127.0.0.1: Failed to fetch headers: HTTPSConnectionPool(host='127.0.0.1', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='127.0.0.1', port=443): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it\"))",
+      "[03:54:36] [MODULE_DONE] SSL/TLS Certificate Analyzer (web-19) -> Critical",
+      "[03:54:36] [MODULE_DONE] DNS Query Analyzer (net-05) -> Low",
+      "[03:54:36] [MODULE_DONE] Geolocation IP Tracker (net-09) -> Info",
+      "[03:54:36] [MODULE_DONE] Packet Loss Analyzer (net-14) -> Info"
+    ],
+    "is_simulated_telemetry": false
+  },
+  "history_count": 6,
+  "csv_rows": 7
+}

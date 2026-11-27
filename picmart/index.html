@@ -1,0 +1,2272 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PicMart India | Personalized Gifting & Photo Framing | Kathipudi â€¢ Annavaram â€¢ Kakinada</title>
+  <meta name="description" content="Official website of PicMart India (@picmartindia) - Kathipudi Flagship, Annavaram & Kakinada branches. 500+ custom photo frames, 3D rotating LED lamps, acrylic Spotify plaques, and Karizma wedding albums.">
+  <link rel="icon" type="image/jpeg" href="assets/logo_thumb.jpg">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              gold: '#d4af37',
+              goldLight: '#f6e091',
+              goldDark: '#b38728',
+              navyDeep: '#070c16',
+              navyDark: '#0b1322',
+              navyCard: '#101c30',
+              navyBorder: '#1b2e4b',
+              navyAccent: '#1e3a5f'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            cinzel: ['"Cinzel"', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+/* ==========================================================================
+   PIC MART - KATHIPUDI & ANNAVARAM
+   Luxury Framing & Personalized Gifting Studio
+   Official Logo-Tuned Design System & Realistic Frame Shaders
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Cinzel:wght@600;700;800;900&display=swap');
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-cinzel: 'Cinzel', serif;
+
+  /* Official Brand Palette from Pic Mart Logo */
+  --color-logo-gold-light: #f6e091;
+  --color-logo-gold: #d4af37;
+  --color-logo-gold-deep: #b38728;
+  --color-logo-gold-glow: rgba(212, 175, 55, 0.35);
+
+  --color-navy-deepest: #070c16;
+  --color-navy-dark: #0b1322;
+  --color-navy-card: #101c30;
+  --color-navy-border: #1b2e4b;
+  --color-navy-accent: #1e3a5f;
+
+  --color-wood-teak: #743f16;
+  --color-wood-oak: #c19a6b;
+  --color-wood-rosewood: #4a1521;
+}
+
+/* Light / Dark Mode support */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-navy-deepest);
+  color: #f1f5f9;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body.theme-light {
+  background-color: #f8fafc;
+  color: #0b1322;
+}
+
+body.theme-light .bg-dark-base {
+  background-color: #ffffff;
+}
+body.theme-light .bg-dark-card {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
+body.theme-light .text-muted-custom {
+  color: #475569;
+}
+
+/* Typography */
+.font-serif-title {
+  font-family: var(--font-serif);
+}
+.font-cinzel {
+  font-family: var(--font-cinzel);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-navy-deepest);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-navy-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-logo-gold);
+}
+
+/* Logo Shimmer & Glow Effects */
+.gold-glow {
+  box-shadow: 0 0 35px var(--color-logo-gold-glow);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #fceda6 0%, #d4af37 40%, #b8860b 85%, #926b08 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-border-gradient {
+  border-image: linear-gradient(to right, #d4af37, #fef08a, #b8860b) 1;
+}
+
+.navy-card-gradient {
+  background: linear-gradient(145deg, rgba(16, 28, 48, 0.95) 0%, rgba(11, 19, 34, 0.9) 100%);
+}
+
+/* Ambient Background Blobs */
+.bg-ambient-blob {
+  position: absolute;
+  filter: blur(140px);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+}
+
+/* Realistic Frame Shaders */
+.preview-container {
+  perspective: 1200px;
+  transition: all 0.4s ease;
+}
+
+.frame-canvas-stage {
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 35px rgba(212, 175, 55, 0.15);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  display: inline-block;
+  transform-style: preserve-3d;
+}
+
+/* Frame Styles Simulation */
+.frame-moulding-teak {
+  border: 24px solid #5a3010;
+  border-image: linear-gradient(135deg, #743f16 0%, #4a2409 35%, #8c4e1d 50%, #3e1e07 100%) 24;
+  box-shadow: inset 2px 2px 8px rgba(0, 0, 0, 0.6), inset -2px -2px 6px rgba(255, 255, 255, 0.15), 0 20px 40px rgba(0,0,0,0.6);
+}
+
+.frame-moulding-gold {
+  border: 24px solid #b38728;
+  border-image: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c) 24;
+  box-shadow: inset 3px 3px 10px rgba(80, 50, 0, 0.7), inset -2px -2px 6px rgba(255, 255, 255, 0.5), 0 20px 50px rgba(212, 175, 55, 0.3);
+}
+
+.frame-moulding-black {
+  border: 22px solid #141416;
+  border-image: linear-gradient(135deg, #2a2b30 0%, #111113 40%, #202125 70%, #09090b 100%) 22;
+  box-shadow: inset 1px 1px 4px rgba(255, 255, 255, 0.15), inset -2px -2px 8px rgba(0, 0, 0, 0.8), 0 20px 40px rgba(0,0,0,0.7);
+}
+
+.frame-moulding-acrylic {
+  border: 14px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.25), inset 0 0 15px rgba(255, 255, 255, 0.4), 0 20px 45px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.frame-moulding-oak {
+  border: 22px solid #b89063;
+  border-image: linear-gradient(135deg, #cb9f72 0%, #9e744a 50%, #d8ae81 100%) 22;
+  box-shadow: inset 2px 2px 6px rgba(0, 0, 0, 0.4), inset -1px -1px 4px rgba(255, 255, 255, 0.3), 0 15px 35px rgba(0,0,0,0.5);
+}
+
+.frame-moulding-rosewood {
+  border: 24px solid #3d0c15;
+  border-image: linear-gradient(135deg, #571724 0%, #29060d 45%, #6a1a2b 75%, #24050b 100%) 24;
+  box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.7), inset -2px -2px 6px rgba(255, 215, 215, 0.15), 0 20px 45px rgba(0,0,0,0.6);
+}
+
+/* Glass Reflection Overlay */
+.glass-glaze-glossy {
+  position: relative;
+  overflow: hidden;
+}
+.glass-glaze-glossy::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 150%;
+  height: 150%;
+  background: linear-gradient(125deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.04) 30%, transparent 50%, rgba(255,255,255,0.08) 70%, transparent 100%);
+  pointer-events: none;
+  z-index: 5;
+  transform: rotate(-10deg) translate(-20%, -20%);
+}
+
+.glass-glaze-matte {
+  position: relative;
+  filter: contrast(0.97) brightness(1.02);
+}
+
+/* Mat / Passe-Partout */
+.mat-board {
+  transition: all 0.3s ease;
+  box-shadow: inset 1px 1px 4px rgba(0,0,0,0.35);
+}
+
+.mat-ivory {
+  background-color: #f7f5ed;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.25), inset -1px -1px 3px rgba(255,255,255,0.8);
+}
+.mat-black {
+  background-color: #121822;
+  box-shadow: inset 2px 2px 6px rgba(0,0,0,0.6), inset -1px -1px 2px rgba(255,255,255,0.1);
+}
+.mat-crimson {
+  background-color: #4a0d18;
+  box-shadow: inset 2px 2px 6px rgba(0,0,0,0.5);
+}
+
+/* Gallery Card Hover Effect */
+.gallery-card {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+.gallery-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7);
+}
+.gallery-card:hover .gallery-overlay {
+  opacity: 1;
+}
+
+/* Modal Blur */
+.modal-backdrop-blur {
+  background: rgba(7, 12, 22, 0.88);
+  backdrop-filter: blur(14px);
+}
+
+</style>
+</head>
+<body class="bg-[#070c16] text-slate-100 antialiased selection:bg-amber-400 selection:text-slate-950 transition-colors duration-300">
+
+  <!-- Ambient background glow elements -->
+  <div class="bg-ambient-blob w-[500px] h-[500px] bg-amber-500/15 top-[-100px] left-[-150px]"></div>
+  <div class="bg-ambient-blob w-[600px] h-[600px] bg-[#1b2e4b]/40 top-[700px] right-[-200px]"></div>
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-gradient-to-r from-amber-600 via-amber-500 to-amber-700 text-slate-950 py-2 px-4 text-xs font-semibold text-center tracking-wide flex items-center justify-center gap-2 relative z-50">
+    <span class="inline-block w-2 h-2 rounded-full bg-amber-200 animate-ping"></span>
+    <span>âš¡ Official PicMart India (@picmartindia) â€¢ Kathipudi Flagship (6-10 Main Rd) & Branches in Annavaram & Kakinada!</span>
+    <a href="https://www.instagram.com/picmartindia/?hl=en" target="_blank" class="underline ml-1 font-bold hover:text-white transition-colors">Follow on Instagram â†’</a>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-[#070c16]/95 backdrop-blur-md border-b border-[#1b2e4b] transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3.5 group">
+        <div class="w-12 h-12 rounded-xl overflow-hidden border border-amber-400/50 shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform bg-[#0b1322] flex-shrink-0">
+          <img src="assets/logo_thumb.jpg" alt="PicMart Logo" class="w-full h-full object-cover">
+        </div>
+        <div>
+          <span class="font-cinzel text-xl font-extrabold tracking-wider block text-white group-hover:text-amber-400 transition-colors">
+            PICMART <span class="text-amber-400 text-sm font-sans font-bold">INDIA</span>
+          </span>
+          <span class="text-[10px] uppercase font-bold tracking-[0.2em] text-slate-400 block">
+            Kathipudi â€¢ Annavaram â€¢ Kakinada
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#studio" class="hover:text-amber-400 transition-colors flex items-center gap-1.5 text-amber-400 font-semibold">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Virtual Studio</span>
+        </a>
+        <a href="#collections" class="hover:text-amber-400 transition-colors">Products</a>
+        <a href="#instagram-feed" class="hover:text-amber-400 transition-colors flex items-center gap-1 text-pink-400">
+          <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+          <span>@picmartindia</span>
+        </a>
+        <a href="#annavaram-special" class="hover:text-amber-400 transition-colors">Annavaram Temple</a>
+        <a href="#gallery" class="hover:text-amber-400 transition-colors">Catalog</a>
+        <a href="#branches" class="hover:text-amber-400 transition-colors">Branches</a>
+        <a href="#contact" class="hover:text-amber-400 transition-colors">Store Info</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-3">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle-btn" class="p-2.5 rounded-xl border border-[#1b2e4b] bg-[#0c1524] text-slate-300 hover:text-amber-400 hover:border-amber-400/40 transition-all" title="Toggle Light/Dark Theme">
+          <i data-lucide="sun-moon" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Instagram Pill -->
+        <a href="https://www.instagram.com/picmartindia/?hl=en" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-pink-500/30 bg-pink-500/10 hover:bg-pink-500/20 text-xs font-semibold text-pink-300 transition-all">
+          <i data-lucide="instagram" class="w-3.5 h-3.5 text-pink-400"></i>
+          <span>500+ Designs</span>
+        </a>
+
+        <!-- Open Studio / Quote CTA -->
+        <button class="btn-open-quote-modal px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-bold text-xs shadow-lg shadow-amber-500/25 transition-all transform hover:-translate-y-0.5">
+          Order Online
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-12 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Content -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-6">
+            <i data-lucide="map-pin" class="w-4 h-4 text-amber-400"></i>
+            <span>6-10 Main Road, Kathipudi â€¢ Annavaram â€¢ Kakinada</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-white">
+            Personalized Gifting & <span class="gold-gradient-text">Photo Framing</span> Excellence.
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+            Welcome to <strong>PicMart India</strong> (<a href="https://www.instagram.com/picmartindia/?hl=en" target="_blank" class="text-amber-400 hover:underline">@picmartindia</a>). We craft over 500+ designs in <strong>custom wooden & acrylic frames</strong>, <strong>3D rotating LED lamps</strong>, <strong>scannable Spotify song plaques</strong>, and <strong>Karizma lay-flat wedding albums</strong> across East Godavari.
+          </p>
+
+          <!-- CTAs -->
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#studio" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-bold text-sm shadow-xl shadow-amber-500/25 flex items-center justify-center gap-2.5 transition-all transform hover:-translate-y-0.5">
+              <i data-lucide="sliders" class="w-4 h-4"></i>
+              <span>Live Framing Studio</span>
+            </a>
+            
+            <a href="https://wa.me/917799877544?text=Hello%20PicMart%20India,%20I%20want%20to%20place%20an%20order%20for%20a%20frame%20or%20gift." target="_blank" class="w-full sm:w-auto px-6 py-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 font-semibold text-sm flex items-center justify-center gap-2.5 transition-all">
+              <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+              <span>WhatsApp Kathipudi (+91 77998 77544)</span>
+            </a>
+          </div>
+
+          <!-- Social Quick Links -->
+          <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs text-slate-400">
+            <span>Connect with us:</span>
+            <a href="https://www.instagram.com/picmartindia/?hl=en" target="_blank" class="inline-flex items-center gap-1 text-pink-400 hover:underline">
+              <i data-lucide="instagram" class="w-3.5 h-3.5"></i> Instagram (@picmartindia)
+            </a>
+            <span>â€¢</span>
+            <a href="https://www.facebook.com/PicmartIndia/" target="_blank" class="inline-flex items-center gap-1 text-blue-400 hover:underline">
+              <i data-lucide="facebook" class="w-3.5 h-3.5"></i> Facebook Page
+            </a>
+            <span>â€¢</span>
+            <a href="https://www.justdial.com/East-Godavari/Pic-Mart-Kathipudi/9999PX883-X883-260520202059-L7D6_BZDET" target="_blank" class="inline-flex items-center gap-1 text-amber-400 hover:underline">
+              Justdial Profile
+            </a>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="mt-10 pt-8 border-t border-[#1b2e4b] grid grid-cols-2 sm:grid-cols-4 gap-6 text-center lg:text-left">
+            <div>
+              <div class="font-cinzel text-2xl font-bold text-amber-400">500+</div>
+              <div class="text-xs text-slate-400 mt-0.5">Frame Designs</div>
+            </div>
+            <div>
+              <div class="font-cinzel text-2xl font-bold text-amber-400">3 Hubs</div>
+              <div class="text-xs text-slate-400 mt-0.5">Kathipudi â€¢ Annavaram â€¢ Kakinada</div>
+            </div>
+            <div>
+              <div class="font-cinzel text-2xl font-bold text-amber-400">2 Hours</div>
+              <div class="text-xs text-slate-400 mt-0.5">Temple Express Framing</div>
+            </div>
+            <div>
+              <div class="font-cinzel text-2xl font-bold text-amber-400">4.9 â˜…</div>
+              <div class="text-xs text-slate-400 mt-0.5">Justdial & Google Rating</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Visual Showcase / Studio Showroom Photo -->
+        <div class="lg:col-span-5 relative flex justify-center">
+          <div class="relative w-full max-w-md">
+            
+            <div class="absolute -inset-4 bg-gradient-to-tr from-amber-500/20 via-blue-500/10 to-transparent rounded-3xl filter blur-xl opacity-70"></div>
+            
+            <div class="relative rounded-2xl p-4 bg-[#0c1524] border border-[#1b2e4b] shadow-2xl backdrop-blur-xl">
+              
+              <!-- Real Showroom Image -->
+              <div class="rounded-xl overflow-hidden border border-amber-400/30 relative aspect-[16/10] shadow-2xl group">
+                <img 
+                  src="assets/showroom.jpg" 
+                  alt="PicMart India Showroom Kathipudi" 
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                >
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
+                  <div>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-400 text-slate-950 uppercase">Flagship Showroom</span>
+                    <h4 class="text-sm font-bold text-white mt-1">Kathipudi Studio & Workshop</h4>
+                    <p class="text-[11px] text-slate-300">6-10, 1st Floor, Main Road, Kathipudi</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Branch Quick Ticker -->
+              <div class="mt-4 grid grid-cols-2 gap-2 text-xs">
+                <div class="p-2.5 rounded-xl bg-[#070c16] border border-[#1b2e4b]">
+                  <span class="text-[10px] text-amber-400 font-bold block">Kathipudi Flagship</span>
+                  <a href="tel:+917799877544" class="text-white hover:text-amber-400 font-mono text-[11px] block mt-0.5">+91 77998 77544</a>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[#070c16] border border-[#1b2e4b]">
+                  <span class="text-[10px] text-amber-400 font-bold block">Annavaram Branch</span>
+                  <a href="tel:+917799855699" class="text-white hover:text-amber-400 font-mono text-[11px] block mt-0.5">+91 77998 55699</a>
+                </div>
+              </div>
+
+              <!-- Floating Instagram Badge -->
+              <a href="https://www.instagram.com/reel/DBiT_SuN60M/" target="_blank" class="mt-3 w-full p-2.5 rounded-xl bg-gradient-to-r from-purple-900/60 to-pink-900/60 border border-pink-500/40 hover:border-pink-400 flex items-center justify-between text-xs text-white transition-all group">
+                <div class="flex items-center gap-2">
+                  <div class="w-6 h-6 rounded-full bg-pink-500 flex items-center justify-center text-white">
+                    <i data-lucide="play" class="w-3 h-3 fill-current"></i>
+                  </div>
+                  <span>Watch PicMart Video Reels on Instagram</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-pink-300 group-hover:translate-x-0.5 transition-transform"></i>
+              </a>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       INSTAGRAM & SOCIAL MEDIA SPOTLIGHT
+       ========================================================================= -->
+  <section id="instagram-feed" class="py-16 bg-[#0b1322] border-t border-b border-[#1b2e4b]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-300 text-xs font-semibold mb-2">
+            <i data-lucide="instagram" class="w-3.5 h-3.5 text-pink-400"></i>
+            <span>Follow @picmartindia on Instagram</span>
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-white">
+            Explore 500+ Trending Custom Creations & Reels
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            Watch our video reels, new arrivals, and DM us directly on Instagram for fast order booking.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="https://www.instagram.com/picmartindia/?hl=en" target="_blank" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white font-bold text-xs shadow-lg shadow-pink-500/25 flex items-center gap-2 hover:opacity-95 transition-opacity">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+            <span>Follow @picmartindia</span>
+          </a>
+          <a href="https://www.facebook.com/PicmartIndia/" target="_blank" class="px-4 py-2.5 rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-300 font-semibold text-xs flex items-center gap-1.5 hover:bg-blue-500/20 transition-colors">
+            <i data-lucide="facebook" class="w-4 h-4"></i>
+            <span>Facebook</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Instagram Product Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Reel 1: Rotating LED Lamp -->
+        <div class="group relative rounded-2xl overflow-hidden border border-[#1b2e4b] bg-[#070c16] shadow-xl hover:border-amber-400/50 transition-all">
+          <div class="aspect-square relative overflow-hidden">
+            <img src="assets/led_photo_lamp.jpg" alt="3D Rotating LED Lamp" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <div class="absolute top-3 left-3">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-slate-950">Bestseller Reel</span>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent flex items-end p-4">
+              <div>
+                <h4 class="text-sm font-bold text-white">3D Rotating Photo Lamp</h4>
+                <p class="text-[11px] text-slate-300">Warm ambient motorized LED cylinder on wooden base.</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-3 bg-[#0c1524] flex items-center justify-between">
+            <span class="text-xs font-mono text-amber-400 font-bold">â‚¹1,299 onwards</span>
+            <a href="https://wa.me/917799877544?text=Hi%20PicMart,%20I%20saw%20your%203D%20Rotating%20LED%20Lamp%20and%20want%20to%20order." target="_blank" class="text-xs text-emerald-400 font-semibold hover:underline">Order on WhatsApp â†’</a>
+          </div>
+        </div>
+
+        <!-- Reel 2: Spotify Acrylic Plaque -->
+        <div class="group relative rounded-2xl overflow-hidden border border-[#1b2e4b] bg-[#070c16] shadow-xl hover:border-amber-400/50 transition-all">
+          <div class="aspect-square relative overflow-hidden">
+            <img src="assets/spotify_acrylic.jpg" alt="Spotify Acrylic Song Plaque" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <div class="absolute top-3 left-3">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-400 text-slate-950">Scannable Code</span>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent flex items-end p-4">
+              <div>
+                <h4 class="text-sm font-bold text-white">Acrylic Spotify Plaque</h4>
+                <p class="text-[11px] text-slate-300">Laser-engraved song barcode with warm illuminated base.</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-3 bg-[#0c1524] flex items-center justify-between">
+            <span class="text-xs font-mono text-amber-400 font-bold">â‚¹799 onwards</span>
+            <a href="https://wa.me/917799877544?text=Hi%20PicMart,%20I%20want%20an%20acrylic%20Spotify%20song%20plaque." target="_blank" class="text-xs text-emerald-400 font-semibold hover:underline">Order on WhatsApp â†’</a>
+          </div>
+        </div>
+
+        <!-- Reel 3: Annavaram Sacred Gold Frame -->
+        <div class="group relative rounded-2xl overflow-hidden border border-[#1b2e4b] bg-[#070c16] shadow-xl hover:border-amber-400/50 transition-all">
+          <div class="aspect-square relative overflow-hidden">
+            <img src="assets/annavaram_frame.jpg" alt="Annavaram Sacred Devotional Frame" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <div class="absolute top-3 left-3">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-slate-950">Annavaram Temple</span>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent flex items-end p-4">
+              <div>
+                <h4 class="text-sm font-bold text-white">Sri Satyanarayana Swamy</h4>
+                <p class="text-[11px] text-slate-300">Royal gold foil frame with crimson velvet mount.</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-3 bg-[#0c1524] flex items-center justify-between">
+            <span class="text-xs font-mono text-amber-400 font-bold">â‚¹1,499 onwards</span>
+            <a href="https://wa.me/917799855699?text=Hi%20PicMart%20Annavaram,%20I%20want%20to%20order%20the%20Satyanarayana%20Swamy%20gold%20frame." target="_blank" class="text-xs text-amber-400 font-semibold hover:underline">Annavaram Branch â†’</a>
+          </div>
+        </div>
+
+        <!-- Reel 4: Showroom & Custom Framing -->
+        <div class="group relative rounded-2xl overflow-hidden border border-[#1b2e4b] bg-[#070c16] shadow-xl hover:border-amber-400/50 transition-all">
+          <div class="aspect-square relative overflow-hidden">
+            <img src="assets/showroom.jpg" alt="Custom Framing Studio" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <div class="absolute top-3 left-3">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500 text-white">500+ Mouldings</span>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent flex items-end p-4">
+              <div>
+                <h4 class="text-sm font-bold text-white">Custom Studio Framing</h4>
+                <p class="text-[11px] text-slate-300">Teak, Rosewood, Acrylic, and Collage Frames.</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-3 bg-[#0c1524] flex items-center justify-between">
+            <span class="text-xs font-mono text-amber-400 font-bold">Custom Sizes</span>
+            <a href="#studio" class="text-xs text-amber-400 font-semibold hover:underline">Open Studio â†’</a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       FLAGSHIP FEATURE: LIVE INTERACTIVE FRAMING STUDIO
+       ========================================================================= -->
+  <section id="studio" class="py-20 bg-[#070c16] relative border-b border-[#1b2e4b]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-3">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          <span>PicMart Virtual Studio</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-white">
+          Interactive Custom Frame Visualizer
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          Upload your personal photo or select from our catalog. Customize solid Teak wood, Antique Gold or Acrylic borders, and send the exact configuration directly to our Kathipudi or Annavaram branch!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left: Live Canvas Preview Area (Col 7) -->
+        <div class="lg:col-span-7 bg-[#0c1524] p-6 sm:p-8 rounded-3xl border border-[#1b2e4b] shadow-2xl flex flex-col items-center">
+          
+          <div class="w-full flex items-center justify-between pb-4 mb-6 border-b border-[#1b2e4b] text-xs">
+            <div class="flex items-center gap-2">
+              <span class="text-slate-400">Orientation:</span>
+              <button id="btn-orient-portrait" class="px-2.5 py-1 rounded-md bg-amber-400 text-slate-950 font-bold transition-all">Portrait</button>
+              <button id="btn-orient-landscape" class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 hover:text-white transition-all">Landscape</button>
+            </div>
+            
+            <div class="flex items-center gap-2">
+              <button id="btn-download-preview" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#1b2e4b] bg-[#070c16] hover:border-amber-400 text-slate-200 hover:text-white transition-all">
+                <i data-lucide="download" class="w-3.5 h-3.5 text-amber-400"></i>
+                <span>Download Mockup</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Frame Stage -->
+          <div class="w-full flex items-center justify-center py-6 min-h-[380px] sm:min-h-[460px]">
+            <div class="preview-container">
+              <div id="live-frame-stage" class="frame-canvas-stage frame-moulding-gold max-w-[340px] sm:max-w-[380px] w-full transition-all duration-300">
+                <div id="live-mat-stage" class="mat-board mat-crimson transition-all duration-300">
+                  <div class="relative overflow-hidden w-full h-full shadow-inner bg-slate-900">
+                    <img id="live-photo-preview" src="assets/annavaram_frame.jpg" alt="Framed Artwork" class="w-full h-full object-cover">
+                    <div id="live-glass-layer" class="glass-glaze-matte absolute inset-0 pointer-events-none"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full mt-6 pt-4 border-t border-[#1b2e4b] text-center">
+            <span id="studio-specs-summary" class="text-xs text-amber-400 font-mono">
+              12" Ã— 18" â€¢ Antique Gold Leaf â€¢ Royal Crimson â€¢ Anti-Glare Museum Matte Glass
+            </span>
+          </div>
+
+          <!-- Sample Photo Bar -->
+          <div class="w-full mt-6">
+            <div class="text-xs font-semibold text-slate-400 mb-2.5 flex items-center justify-between">
+              <span>Try Official Catalog Items:</span>
+              <span class="text-[11px] text-amber-400">Kathipudi & Annavaram Specials</span>
+            </div>
+            <div id="sample-photos-row" class="flex gap-2.5 overflow-x-auto pb-2 scrollbar-none"></div>
+          </div>
+
+          <!-- User Upload Zone -->
+          <div class="w-full mt-4">
+            <label id="studio-dropzone" for="studio-file-upload" class="border-2 border-dashed border-[#1b2e4b] hover:border-amber-400/60 bg-[#070c16]/50 rounded-2xl p-4 flex items-center justify-center gap-3 cursor-pointer transition-all">
+              <i data-lucide="upload-cloud" class="w-6 h-6 text-amber-400"></i>
+              <div class="text-left">
+                <div class="text-xs font-bold text-white">Upload Your Own Photo To Frame</div>
+                <div class="text-[10px] text-slate-400">JPG, PNG, WebP from phone or computer</div>
+              </div>
+              <input id="studio-file-upload" type="file" accept="image/*" class="hidden">
+            </label>
+          </div>
+
+        </div>
+
+        <!-- Right: Frame Customizer Controls (Col 5) -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <!-- Branch Selector for Orders -->
+          <div class="bg-[#0c1524] p-4 rounded-2xl border border-amber-400/40">
+            <span class="text-[11px] font-bold text-amber-400 uppercase tracking-wider block mb-1.5">Direct WhatsApp To Branch:</span>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <label class="flex items-center gap-2 p-2 rounded-xl bg-[#070c16] border border-[#1b2e4b] cursor-pointer hover:border-amber-400">
+                <input type="radio" name="order-branch" value="kathipudi" checked onchange="studioState.targetBranch = 'kathipudi'" class="accent-amber-400">
+                <div>
+                  <span class="font-bold text-white block">Kathipudi</span>
+                  <span class="text-[10px] text-slate-400">77998 77544</span>
+                </div>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded-xl bg-[#070c16] border border-[#1b2e4b] cursor-pointer hover:border-amber-400">
+                <input type="radio" name="order-branch" value="annavaram" onchange="studioState.targetBranch = 'annavaram'" class="accent-amber-400">
+                <div>
+                  <span class="font-bold text-white block">Annavaram</span>
+                  <span class="text-[10px] text-slate-400">77998 55699</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 1. Choose Frame Material -->
+          <div class="bg-[#0c1524] p-5 rounded-2xl border border-[#1b2e4b]">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center">1</span>
+                <span>Select Frame Moulding</span>
+              </h3>
+              <span class="text-xs text-slate-400">Solid wood & acrylic</span>
+            </div>
+            <div id="frame-options-grid" class="grid grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- 2. Choose Dimensions -->
+          <div class="bg-[#0c1524] p-5 rounded-2xl border border-[#1b2e4b]">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center">2</span>
+                <span>Select Size</span>
+              </h3>
+              <span class="text-xs text-slate-400">Custom sizes available</span>
+            </div>
+            <div id="size-options-grid" class="grid grid-cols-2 gap-2"></div>
+          </div>
+
+          <!-- 3. Mat / Mount Board -->
+          <div class="bg-[#0c1524] p-5 rounded-2xl border border-[#1b2e4b]">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center">3</span>
+                <span>Mat Board (Passe-partout)</span>
+              </h3>
+              <span class="text-xs text-slate-400">Archival acid-free</span>
+            </div>
+            <div id="mat-options-grid" class="grid grid-cols-2 gap-2"></div>
+          </div>
+
+          <!-- 4. Glazing Glass -->
+          <div class="bg-[#0c1524] p-5 rounded-2xl border border-[#1b2e4b]">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center">4</span>
+                <span>Glass / Glazing</span>
+              </h3>
+              <span class="text-xs text-slate-400">Anti-scratch coated</span>
+            </div>
+            <div id="glaze-options-grid" class="grid grid-cols-1 gap-2"></div>
+          </div>
+
+          <!-- Live Pricing Summary & WhatsApp Order Card -->
+          <div class="bg-gradient-to-br from-[#0c1524] to-amber-950/30 p-6 rounded-2xl border border-amber-500/40 shadow-xl">
+            <div class="flex items-baseline justify-between mb-4">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Total Estimated Price</span>
+                <div id="studio-price-total" class="font-cinzel text-3xl font-extrabold text-amber-400">â‚¹1,848</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-500/30">Tax & Assembly Included</span>
+            </div>
+
+            <div id="studio-price-breakdown" class="text-xs text-slate-300 space-y-1 mb-6 bg-[#070c16]/80 p-3 rounded-xl border border-[#1b2e4b]"></div>
+
+            <button id="btn-order-whatsapp" class="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-sm shadow-xl shadow-emerald-500/20 flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Order via WhatsApp Direct</span>
+            </button>
+            <p class="text-[11px] text-center text-slate-400 mt-2">
+              Sends your configuration directly to our store team for instant confirmation.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PRODUCTS & SERVICES CATALOG
+       ========================================================================= -->
+  <section id="collections" class="py-24 bg-[#0b1322] relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs uppercase tracking-[0.25em] font-bold text-amber-400 block mb-2">PicMart Signature Catalog</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-white">
+          Over 500+ Designs for Every Memory
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          Custom wooden mouldings, rotating ambient lights, illuminated acrylic song plaques, and luxury Karizma albums.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- 1: Photo Frames -->
+        <div class="group bg-[#0c1524] rounded-3xl p-7 border border-[#1b2e4b] hover:border-amber-400/50 transition-all duration-300 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="image" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-amber-400 transition-colors">Custom & Readymade Photo Frames</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Hand-joined Burma Teak, Rosewood, Antique Gold Leaf, and Minimalist Acrylic frames. Available in 10Ã—15, 12Ã—18, 16Ã—24, 20Ã—30 or tailor-made wall dimensions.
+            </p>
+            <ul class="text-xs text-slate-400 space-y-1.5 mb-6">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-400"></i> Couple & Wedding Muhurtham Portraits</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-400"></i> Multi-Window Collage Boards</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-400"></i> Floating Frameless Acrylic</li>
+            </ul>
+          </div>
+          <a href="#studio" class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300">
+            <span>Open Virtual Visualizer</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- 2: 3D Rotating LED Lamps & Custom Gifts -->
+        <div class="group bg-[#0c1524] rounded-3xl p-7 border border-[#1b2e4b] hover:border-amber-400/50 transition-all duration-300 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-pink-500/10 border border-pink-500/30 flex items-center justify-center text-pink-400 mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="lightbulb" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-pink-400 transition-colors">3D Rotating LED Lamps & Gifts</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Trending on our Instagram: 360-degree motorized glowing photo cylinders on wooden bases, laser-engraved crystals, and heat-reveal magic ceramic mugs.
+            </p>
+            <ul class="text-xs text-slate-400 space-y-1.5 mb-6">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-pink-400"></i> Motorized 360Â° Rotating Photo Lamp</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-pink-400"></i> Magic Heat-Activated Ceramic Mugs</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-pink-400"></i> 3D Optical Laser Photo Crystals</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/917799877544?text=Hi%20PicMart,%20I%20want%20to%20order%20the%20rotating%20LED%20lamp%20and%20personalized%20gifts." target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-pink-400 hover:text-pink-300">
+            <span>Order Gift via WhatsApp</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- 3: Spotify Plaques & Acrylic Art -->
+        <div class="group bg-[#0c1524] rounded-3xl p-7 border border-[#1b2e4b] hover:border-amber-400/50 transition-all duration-300 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="music" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">Acrylic Spotify Song Plaques</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Laser-etched optical clear acrylic plaques with scannable Spotify code of your favorite song, favorite couple photo, and illuminated warm wooden LED base.
+            </p>
+            <ul class="text-xs text-slate-400 space-y-1.5 mb-6">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Scannable Spotify / YouTube Barcode</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Solid Walnut / Pine LED Light Base</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> High-Resolution UV Scratch-Proof Print</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/917799877544?text=Hi%20PicMart,%20I%20want%20to%20customize%20a%20Spotify%20Song%20Plaque." target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:text-emerald-300">
+            <span>Customize Plaque</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- 4: Karizma Wedding Albums -->
+        <div class="group bg-[#0c1524] rounded-3xl p-7 border border-[#1b2e4b] hover:border-amber-400/50 transition-all duration-300 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="book-open" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-amber-400 transition-colors">Karizma Lay-Flat Wedding Albums</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Preserve life's greatest milestones in 180Â° seamless lay-flat photo books. Crafted with Italian leatherette, velvet covers, metallic edge gilding, and waterproof UV coatings.
+            </p>
+            <ul class="text-xs text-slate-400 space-y-1.5 mb-6">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-400"></i> Seamless 180Â° Panoramic Spread</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-400"></i> Embossed 3D Acrylic Name Cover</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-400"></i> Luxury Velvet Carry Briefcase</li>
+            </ul>
+          </div>
+          <button class="btn-open-quote-modal inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300 text-left">
+            <span>Request Album Quote</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- 5: Annavaram Special (Spans 2 cols) -->
+        <div id="annavaram-special" class="group bg-gradient-to-br from-amber-950/40 via-[#0c1524] to-[#070c16] rounded-3xl p-7 border border-amber-500/50 hover:border-amber-400 transition-all duration-300 flex flex-col justify-between md:col-span-2 shadow-2xl">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-400">
+                <i data-lucide="sparkle" class="w-7 h-7"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30">Annavaram Branch: +91 77998 55699</span>
+            </div>
+            
+            <h3 class="text-2xl font-bold text-white mb-2">Sri Satyanarayana Swamy Sacred Pilgrim Souvenirs</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+              Heading to or returning from the divine Ratnagiri hill at Annavaram? With our dedicated branch in Annavaram and flagship store in Kathipudi (4.5 km away), we offer <strong>express 2-hour framing</strong> for your temple wedding photos, Satyanarayana Vratham prasad keepsakes, and sacred deity portraits adorned in pure gold foil.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+              <div class="p-3.5 rounded-xl bg-[#070c16] border border-[#1b2e4b]">
+                <span class="text-xs font-bold text-amber-400 block">2-Hour Express</span>
+                <p class="text-[11px] text-slate-400 mt-1">Ready before your journey home on NH-16.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#070c16] border border-[#1b2e4b]">
+                <span class="text-xs font-bold text-amber-400 block">Gold Foil & Velvet</span>
+                <p class="text-[11px] text-slate-400 mt-1">Auspicious crimson velvet and antique gold.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#070c16] border border-[#1b2e4b]">
+                <span class="text-xs font-bold text-amber-400 block">Safe Transit Packing</span>
+                <p class="text-[11px] text-slate-400 mt-1">Bubble wrap and wooden shock protection.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#1b2e4b]">
+            <span class="text-xs text-slate-400">Direct Annavaram Line: <strong>+91 77998 55699</strong></span>
+            <a href="https://wa.me/917799855699?text=Hello%20PicMart%20Annavaram,%20I%20am%20at%20Annavaram%20Temple%20and%20need%20express%20photo%20framing." target="_blank" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-lg shadow-amber-400/20">
+              <i data-lucide="zap" class="w-4 h-4"></i>
+              <span>Book Annavaram Express Framing</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SHOWCASE / FILTERABLE GALLERY
+       ========================================================================= -->
+  <section id="gallery" class="py-24 bg-[#070c16] border-t border-[#1b2e4b]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] font-bold text-amber-400 block mb-2">Our Master Portfolio</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-white">
+            Recent Creations for Godavari Homes
+          </h2>
+        </div>
+
+        <div class="mt-6 md:mt-0 flex flex-wrap gap-2">
+          <button class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-amber-400 text-slate-950 transition-all" data-category="all">All Items</button>
+          <button class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#0c1524] text-slate-300 hover:text-white transition-all" data-category="gifts">LED Lamps & Plaques</button>
+          <button class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#0c1524] text-slate-300 hover:text-white transition-all" data-category="devotional">Devotional & Temple</button>
+          <button class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#0c1524] text-slate-300 hover:text-white transition-all" data-category="weddings">Weddings</button>
+          <button class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#0c1524] text-slate-300 hover:text-white transition-all" data-category="mirrors">Wall Mirrors</button>
+        </div>
+      </div>
+
+      <div id="gallery-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       BRANCH NETWORK: KATHIPUDI, ANNAVARAM & KAKINADA
+       ========================================================================= -->
+  <section id="branches" class="py-24 bg-[#0b1322] border-t border-[#1b2e4b] relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs uppercase tracking-[0.25em] font-bold text-amber-400 block mb-2">Our Physical Locations</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-white">
+          PicMart Branch Network
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-3">
+          Visit any of our 3 official branches or reach out directly via dedicated phone numbers:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Branch 1: Kathipudi Flagship -->
+        <div class="p-7 rounded-3xl bg-[#0c1524] border border-amber-400/40 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30">Flagship Studio</span>
+              <div class="w-10 h-10 rounded-xl bg-amber-400/10 flex items-center justify-center text-amber-400">
+                <i data-lucide="store" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Kathipudi Flagship</h3>
+            <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+              <strong>Address:</strong> 6-10, First Floor, Main Road, Kathipudi, Andhra Pradesh 533444
+            </p>
+            <div class="p-3 rounded-xl bg-[#070c16] border border-[#1b2e4b] text-xs space-y-1 mb-6">
+              <div class="text-slate-400">Phone & WhatsApp:</div>
+              <a href="tel:+917799877544" class="text-amber-400 font-mono font-bold block text-sm">+91 77998 77544</a>
+            </div>
+          </div>
+          <div class="space-y-2 pt-4 border-t border-[#1b2e4b]">
+            <a href="https://wa.me/917799877544" target="_blank" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>WhatsApp Kathipudi</span>
+            </a>
+            <a href="https://maps.google.com/?q=PicMart+Kathipudi" target="_blank" class="w-full py-2 rounded-xl bg-[#070c16] hover:bg-slate-800 text-slate-300 text-xs flex items-center justify-center gap-1.5 transition-colors">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400"></i>
+              <span>Google Maps Direction</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Branch 2: Annavaram Branch -->
+        <div class="p-7 rounded-3xl bg-[#0c1524] border border-[#1b2e4b] hover:border-amber-400/50 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30">Temple Branch</span>
+              <div class="w-10 h-10 rounded-xl bg-amber-400/10 flex items-center justify-center text-amber-400">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Annavaram Branch</h3>
+            <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+              <strong>Location:</strong> Annavaram Town & Temple Hill Corridor, Andhra Pradesh (Just 4.5 km from Kathipudi)
+            </p>
+            <div class="p-3 rounded-xl bg-[#070c16] border border-[#1b2e4b] text-xs space-y-1 mb-6">
+              <div class="text-slate-400">Dedicated Branch Phone:</div>
+              <a href="tel:+917799855699" class="text-amber-400 font-mono font-bold block text-sm">+91 77998 55699</a>
+            </div>
+          </div>
+          <div class="space-y-2 pt-4 border-t border-[#1b2e4b]">
+            <a href="https://wa.me/917799855699" target="_blank" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>WhatsApp Annavaram</span>
+            </a>
+            <span class="text-[11px] text-center text-slate-400 block">Specializes in 2-Hour Express Vratham Framing</span>
+          </div>
+        </div>
+
+        <!-- Branch 3: Kakinada Branch -->
+        <div class="p-7 rounded-3xl bg-[#0c1524] border border-[#1b2e4b] hover:border-amber-400/50 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30">District Hub</span>
+              <div class="w-10 h-10 rounded-xl bg-amber-400/10 flex items-center justify-center text-amber-400">
+                <i data-lucide="building" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Kakinada Branch</h3>
+            <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+              <strong>Location:</strong> Kakinada Commercial District, Andhra Pradesh
+            </p>
+            <div class="p-3 rounded-xl bg-[#070c16] border border-[#1b2e4b] text-xs space-y-1 mb-6">
+              <div class="text-slate-400">Kakinada Line:</div>
+              <a href="tel:+917013377601" class="text-amber-400 font-mono font-bold block text-sm">+91 70133 77601</a>
+            </div>
+          </div>
+          <div class="space-y-2 pt-4 border-t border-[#1b2e4b]">
+            <a href="https://wa.me/917013377601" target="_blank" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>WhatsApp Kakinada</span>
+            </a>
+            <span class="text-[11px] text-center text-slate-400 block">Support Line: +91 90144 42928</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       OPERATING HOURS & OFFICIAL STORE DETAILS
+       ========================================================================= -->
+  <section class="py-16 bg-[#070c16] border-t border-[#1b2e4b]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="rounded-3xl bg-[#0c1524] border border-[#1b2e4b] p-8 md:p-10 shadow-2xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          
+          <div>
+            <div class="flex items-center gap-2.5 text-amber-400 mb-3">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+              <h4 class="font-bold text-sm uppercase tracking-wider text-white">Operating Hours</h4>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              <strong>Mon â€“ Sat:</strong> 9:00 AM to 8:00 PM<br>
+              <strong>Sunday:</strong> 9:00 AM to 12:30 PM
+            </p>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-2.5 text-amber-400 mb-3">
+              <i data-lucide="phone" class="w-5 h-5"></i>
+              <h4 class="font-bold text-sm uppercase tracking-wider text-white">Direct Phone Lines</h4>
+            </div>
+            <p class="text-xs text-slate-300 font-mono space-y-1">
+              <span>Kathipudi: +91 77998 77544</span><br>
+              <span>Annavaram: +91 77998 55699</span><br>
+              <span>Support: +91 90144 42928</span>
+            </p>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-2.5 text-amber-400 mb-3">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+              <h4 class="font-bold text-sm uppercase tracking-wider text-white">Official Email</h4>
+            </div>
+            <p class="text-xs text-slate-300">
+              <a href="mailto:picmart.india@gmail.com" class="text-amber-400 hover:underline">picmart.india@gmail.com</a><br>
+              <span class="text-[11px] text-slate-400">Send high-res photos via email or WhatsApp document.</span>
+            </p>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-2.5 text-pink-400 mb-3">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+              <h4 class="font-bold text-sm uppercase tracking-wider text-white">Social Channels</h4>
+            </div>
+            <div class="text-xs space-y-1.5">
+              <a href="https://www.instagram.com/picmartindia/?hl=en" target="_blank" class="text-pink-400 hover:underline block">Instagram: @picmartindia</a>
+              <a href="https://www.facebook.com/PicmartIndia/" target="_blank" class="text-blue-400 hover:underline block">Facebook: /PicmartIndia</a>
+              <a href="https://www.justdial.com/East-Godavari/Pic-Mart-Kathipudi/9999PX883-X883-260520202059-L7D6_BZDET" target="_blank" class="text-amber-400 hover:underline block">Justdial Verified Listing</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer id="contact" class="bg-[#05080e] border-t border-[#1b2e4b] pt-16 pb-12 text-slate-400 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[#1b2e4b]">
+        
+        <!-- Brand Summary -->
+        <div class="lg:col-span-2">
+          <a href="#" class="flex items-center gap-3.5 mb-4">
+            <div class="w-10 h-10 rounded-xl overflow-hidden border border-amber-400/50 bg-[#0b1322] flex-shrink-0">
+              <img src="assets/logo_thumb.jpg" alt="PicMart Logo" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <span class="font-cinzel text-lg font-extrabold text-white block">PICMART INDIA</span>
+              <span class="text-[9px] uppercase tracking-widest text-amber-400 font-bold block">Kathipudi â€¢ Annavaram â€¢ Kakinada</span>
+            </div>
+          </a>
+          <p class="text-slate-400 text-xs leading-relaxed max-w-sm">
+            Personalized gifting and photo framing brand based in Kathipudi, Andhra Pradesh, with branches in Annavaram and Kakinada. Follow @picmartindia for over 500+ designs.
+          </p>
+          <div class="mt-4 flex items-center gap-3 text-amber-400">
+            <a href="https://www.instagram.com/picmartindia/?hl=en" target="_blank" class="p-2 rounded-lg bg-[#0c1524] hover:bg-pink-600 hover:text-white transition-colors" title="Instagram">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="https://www.facebook.com/PicmartIndia/" target="_blank" class="p-2 rounded-lg bg-[#0c1524] hover:bg-blue-600 hover:text-white transition-colors" title="Facebook">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+            </a>
+            <a href="https://wa.me/917799877544" target="_blank" class="p-2 rounded-lg bg-[#0c1524] hover:bg-emerald-600 hover:text-white transition-colors" title="WhatsApp">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            </a>
+            <a href="mailto:picmart.india@gmail.com" class="p-2 rounded-lg bg-[#0c1524] hover:bg-amber-400 hover:text-slate-950 transition-colors" title="Email">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Gifts & Frames</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#studio" class="hover:text-amber-400 transition-colors">Virtual Visualizer</a></li>
+            <li><a href="#instagram-feed" class="hover:text-amber-400 transition-colors">3D Rotating LED Lamp</a></li>
+            <li><a href="#instagram-feed" class="hover:text-amber-400 transition-colors">Acrylic Spotify Plaque</a></li>
+            <li><a href="#annavaram-special" class="hover:text-amber-400 transition-colors">Annavaram Temple Frame</a></li>
+            <li><a href="#collections" class="hover:text-amber-400 transition-colors">Karizma Wedding Albums</a></li>
+          </ul>
+        </div>
+
+        <!-- Branches -->
+        <div>
+          <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Our Branches</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#branches" class="hover:text-amber-400 transition-colors">Kathipudi Flagship (Main Rd)</a></li>
+            <li><a href="#branches" class="hover:text-amber-400 transition-colors">Annavaram Temple Branch</a></li>
+            <li><a href="#branches" class="hover:text-amber-400 transition-colors">Kakinada District Branch</a></li>
+            <li><a href="#branches" class="hover:text-amber-400 transition-colors">Tuni & Prattipadu Courier</a></li>
+          </ul>
+        </div>
+
+        <!-- Official Contact -->
+        <div>
+          <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Store Contacts</h4>
+          <p class="text-slate-300 text-xs mb-1">Kathipudi: +91 77998 77544</p>
+          <p class="text-slate-300 text-xs mb-1">Annavaram: +91 77998 55699</p>
+          <p class="text-amber-400 text-xs mb-2">picmart.india@gmail.com</p>
+          <span class="inline-block px-2 py-1 rounded bg-[#0c1524] border border-[#1b2e4b] text-[10px] text-emerald-400">
+            Mon-Sat: 9AM-8PM | Sun: 9AM-12:30PM
+          </span>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-slate-500 gap-4">
+        <div>
+          Â© 2026 PicMart India (@picmartindia). All rights reserved.
+        </div>
+        <div class="flex items-center gap-6">
+          <span>Kathipudi â€¢ Annavaram â€¢ Kakinada</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Chat Button -->
+  <a 
+    href="https://wa.me/917799877544?text=Hello%20PicMart%20India,%20I%20am%20visiting%20your%20website%20and%20want%20to%20order." 
+    target="_blank" 
+    class="fixed bottom-6 right-6 z-40 p-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl shadow-emerald-500/40 flex items-center justify-center transition-all transform hover:scale-110 group"
+    title="Chat with PicMart Kathipudi"
+  >
+    <i data-lucide="message-circle" class="w-7 h-7"></i>
+    <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 ease-in-out font-bold text-xs ml-0 group-hover:ml-2">
+      Chat with PicMart (+91 77998 77544)
+    </span>
+  </a>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden modal-backdrop-blur flex items-center justify-center p-4">
+    <div class="relative max-w-4xl w-full bg-[#0c1524] rounded-3xl border border-[#1b2e4b] shadow-2xl overflow-hidden">
+      <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-[#070c16]/80 text-white hover:text-amber-400 transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <div class="md:col-span-8 bg-black flex items-center justify-center p-4">
+          <img id="lightbox-img" src="" alt="Showcase Preview" class="max-h-[70vh] w-auto object-contain rounded-lg">
+        </div>
+        <div class="md:col-span-4 p-6 flex flex-col justify-between">
+          <div>
+            <span class="px-2.5 py-1 rounded bg-amber-400/20 text-amber-300 font-mono text-[10px] font-bold">Featured Artwork</span>
+            <h3 id="lightbox-title" class="font-serif text-xl font-bold text-white mt-3"></h3>
+            <p id="lightbox-desc" class="text-xs text-slate-300 mt-2 leading-relaxed"></p>
+          </div>
+          <div class="pt-6 border-t border-[#1b2e4b] space-y-3">
+            <a href="#studio" onclick="closeLightbox()" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
+              <i data-lucide="sliders" class="w-4 h-4"></i>
+              <span>Customize Similar Item</span>
+            </a>
+            <a href="https://wa.me/917799877544?text=Hello%20PicMart,%20I%20liked%20this%20design%20and%20want%20to%20order." target="_blank" class="w-full py-2.5 rounded-xl border border-[#1b2e4b] hover:bg-slate-800 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all">
+              <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+              <span>Ask on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order / Quote Modal -->
+  <div id="quote-modal" class="fixed inset-0 z-50 hidden modal-backdrop-blur flex items-center justify-center p-4">
+    <div class="relative max-w-lg w-full bg-[#0c1524] rounded-3xl border border-amber-400/30 p-7 shadow-2xl">
+      <button id="btn-close-quote-modal" class="absolute top-5 right-5 text-slate-400 hover:text-white transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 mx-auto mb-3">
+          <i data-lucide="file-text" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-serif text-2xl font-bold text-white">Order from PicMart India</h3>
+        <p class="text-xs text-slate-400 mt-1">Kathipudi â€¢ Annavaram â€¢ Kakinada</p>
+      </div>
+
+      <form id="quote-inquiry-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Your Full Name</label>
+          <input type="text" id="modal-cust-name" required placeholder="e.g. Ramesh Varma" class="w-full bg-[#070c16] border border-[#1b2e4b] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Mobile / WhatsApp Number</label>
+          <input type="tel" id="modal-cust-phone" required placeholder="e.g. 98480 12345" class="w-full bg-[#070c16] border border-[#1b2e4b] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Select Nearest Branch</label>
+          <select id="modal-cust-branch" class="w-full bg-[#070c16] border border-[#1b2e4b] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+            <option value="kathipudi">Kathipudi Flagship (Main Road)</option>
+            <option value="annavaram">Annavaram Branch (Temple Road)</option>
+            <option value="kakinada">Kakinada Branch</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Product or Service</label>
+          <select id="modal-cust-service" class="w-full bg-[#070c16] border border-[#1b2e4b] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+            <option value="3D Rotating LED Photo Lamp">3D Rotating LED Photo Lamp (Instagram Special)</option>
+            <option value="Acrylic Spotify Song Plaque">Acrylic Spotify Song Plaque with Wooden LED Base</option>
+            <option value="Annavaram Temple Express Frame">Annavaram Temple 2-Hour Express Frame</option>
+            <option value="Custom Wooden / Acrylic Frame">Custom Wooden or Acrylic Frame</option>
+            <option value="Karizma Lay-Flat Wedding Album">Karizma Lay-Flat Wedding Album</option>
+            <option value="Personalized Magic Mug">Personalized Magic Heat-Reveal Mug</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Details / Notes</label>
+          <textarea id="modal-cust-message" rows="3" placeholder="Specify size (e.g. 12x18), song name (for Spotify plaque), or urgent delivery date..." class="w-full bg-[#070c16] border border-[#1b2e4b] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-bold text-xs shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2 transition-all">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Send Order via Branch WhatsApp</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+/**
+ * PIC MART INDIA - KATHIPUDI, ANNAVARAM & KAKINADA
+ * Core Application Engine & Interactive Framing Studio
+ * Official Brand & Social Media Edition (@picmartindia)
+ */
+
+// Preset Sample Photos (Official catalog images)
+const SAMPLE_PHOTOS = [
+  {
+    id: 'sample-temple',
+    name: 'Annavaram Devotional',
+    category: 'Spiritual',
+    url: 'assets/annavaram_frame.jpg',
+    caption: 'Sri Satyanarayana Swamy Sacred Souvenir Gold Frame'
+  },
+  {
+    id: 'sample-lamp',
+    name: '3D Rotating LED Lamp',
+    category: 'Gifts',
+    url: 'assets/led_photo_lamp.jpg',
+    caption: 'Warm Glowing Cylindrical Memory Lamp'
+  },
+  {
+    id: 'sample-spotify',
+    name: 'Acrylic Song Plaque',
+    category: 'Custom Gifts',
+    url: 'assets/spotify_acrylic.jpg',
+    caption: 'Illuminated Acrylic Song Plaque with Scannable Code'
+  },
+  {
+    id: 'sample-showroom',
+    name: 'PicMart Showroom',
+    category: 'Studio',
+    url: 'assets/showroom.jpg',
+    caption: 'PicMart Flagship Studio at Kathipudi Main Road'
+  },
+  {
+    id: 'sample-wedding',
+    name: 'Royal Telugu Wedding',
+    category: 'Wedding',
+    url: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=80',
+    caption: 'Traditional Andhra Muhurtham Portrait'
+  }
+];
+
+// Frame Specifications & Pricing Multipliers
+const FRAME_CATALOG = {
+  teak: {
+    id: 'teak',
+    name: 'Artisan Teak Wood',
+    borderClass: 'frame-moulding-teak',
+    baseRate: 450,
+    hex: '#743f16',
+    desc: 'Solid hand-polished Burma teak mouldings with rich grain depth.'
+  },
+  gold: {
+    id: 'gold',
+    name: 'Antique Gold Leaf',
+    borderClass: 'frame-moulding-gold',
+    baseRate: 550,
+    hex: '#d4af37',
+    desc: 'Royal baroque golden finish, perfect for weddings & sacred deities.'
+  },
+  black: {
+    id: 'black',
+    name: 'Matte Gallery Charcoal',
+    borderClass: 'frame-moulding-black',
+    baseRate: 380,
+    hex: '#18181b',
+    desc: 'Modern minimalist studio border with satin powder coating.'
+  },
+  acrylic: {
+    id: 'acrylic',
+    name: 'Floating Acrylic Glass',
+    borderClass: 'frame-moulding-acrylic',
+    baseRate: 650,
+    hex: '#e2e8f0',
+    desc: 'Sleek frameless floating acrylic sandwich with chrome corner studs.'
+  },
+  oak: {
+    id: 'oak',
+    name: 'Scandinavian Natural Oak',
+    borderClass: 'frame-moulding-oak',
+    baseRate: 480,
+    hex: '#c19a6b',
+    desc: 'Warm organic light oak finish suited for airy modern interiors.'
+  },
+  rosewood: {
+    id: 'rosewood',
+    name: 'Regal Rosewood Velvet',
+    borderClass: 'frame-moulding-rosewood',
+    baseRate: 590,
+    hex: '#4a1521',
+    desc: 'Dark wine-red royal rosewood with vintage beveled edges.'
+  }
+};
+
+// Available Sizes
+const SIZES = {
+  '8x10': { label: '8" Ã— 10" (Tabletop)', w: 8, h: 10, aspect: '8/10', multiplier: 1.0, printCost: 199 },
+  '10x15': { label: '10" Ã— 15" (Classic Portrait)', w: 10, h: 15, aspect: '10/15', multiplier: 1.4, printCost: 299 },
+  '12x18': { label: '12" Ã— 18" (Living Room Masterpiece)', w: 12, h: 18, aspect: '12/18', multiplier: 1.9, printCost: 449 },
+  '16x24': { label: '16" Ã— 24" (Grand Wall Statement)', w: 16, h: 24, aspect: '16/24', multiplier: 2.7, printCost: 799 },
+  '20x30': { label: '20" Ã— 30" (Exhibition Wall)', w: 20, h: 30, aspect: '20/30', multiplier: 3.8, printCost: 1299 }
+};
+
+// Mount / Mat Board Options
+const MAT_OPTIONS = {
+  ivory: { id: 'ivory', name: 'Museum Ivory', class: 'mat-ivory', extra: 150 },
+  black: { id: 'black', name: 'Velvet Midnight Black', class: 'mat-black', extra: 180 },
+  crimson: { id: 'crimson', name: 'Royal Crimson Red', class: 'mat-crimson', extra: 200 },
+  none: { id: 'none', name: 'No Mat (Full Bleed)', class: '', extra: 0 }
+};
+
+// Glazing / Glass Options
+const GLAZING_OPTIONS = {
+  matte: { id: 'matte', name: 'Anti-Glare Museum Matte Glass', class: 'glass-glaze-matte', extra: 250 },
+  glossy: { id: 'glossy', name: 'Ultra-Clear Crystal Gloss Glass', class: 'glass-glaze-glossy', extra: 150 },
+  acrylic_sheet: { id: 'acrylic_sheet', name: 'Unbreakable Polymer Glass', class: 'glass-glaze-glossy', extra: 220 }
+};
+
+// Studio State
+const studioState = {
+  currentPhotoUrl: SAMPLE_PHOTOS[0].url,
+  currentPhotoName: SAMPLE_PHOTOS[0].name,
+  selectedFrame: 'gold',
+  selectedSize: '12x18',
+  selectedMat: 'crimson',
+  selectedGlaze: 'matte',
+  orientation: 'vertical',
+  quantity: 1,
+  totalPrice: 0,
+  targetBranch: 'kathipudi' // 'kathipudi' or 'annavaram'
+};
+
+// Official Contact Numbers & Branches
+const CONTACT_CHANNELS = {
+  kathipudi: {
+    name: 'Kathipudi Flagship',
+    phone: '+91 77998 77544',
+    rawPhone: '917799877544',
+    address: '6-10, 1st Floor, Main Road, Kathipudi, AP 533444'
+  },
+  annavaram: {
+    name: 'Annavaram Branch',
+    phone: '+91 77998 55699',
+    rawPhone: '917799855699',
+    address: 'Annavaram Temple Road Corridor, AP'
+  },
+  kakinada: {
+    name: 'Kakinada Branch',
+    phone: '+91 70133 77601',
+    rawPhone: '917013377601',
+    address: 'Main Commercial District, Kakinada, AP'
+  },
+  support: {
+    phone: '+91 90144 42928',
+    rawPhone: '919014442928',
+    email: 'picmart.india@gmail.com'
+  }
+};
+
+// Delivery Zones
+const DELIVERY_ZONES = {
+  kathipudi: {
+    name: 'Kathipudi (Flagship Branch)',
+    distance: '6-10, 1st Floor, Main Road',
+    time: 'Instant Walk-in / 1-2 Hours Express',
+    charge: 'FREE Store Pickup & Local Delivery',
+    badge: 'Flagship Studio',
+    phone: '+91 77998 77544'
+  },
+  annavaram: {
+    name: 'Annavaram Branch & Temple Hill',
+    distance: '4.5 km via NH-16 (Dedicated Branch)',
+    time: 'Same-Day (2 - 3 Hours Express)',
+    charge: 'FREE on orders over â‚¹499',
+    badge: 'Official Branch Outlet',
+    phone: '+91 77998 55699'
+  },
+  kakinada: {
+    name: 'Kakinada City Hub',
+    distance: '38 km (Dedicated Branch)',
+    time: 'Same-Day / Next-Day Express',
+    charge: 'Branch Pickup / Local Courier',
+    badge: 'Official Branch Outlet',
+    phone: '+91 70133 77601'
+  },
+  tuni: {
+    name: 'Tuni & Surrounding Mandals',
+    distance: '18 km via NH-16',
+    time: 'Same-Day / Next-Day Delivery',
+    charge: 'â‚¹40 / Free over â‚¹999',
+    badge: 'Direct Transit',
+    phone: '+91 77998 77544'
+  },
+  prattipadu: {
+    name: 'Prattipadu / Jaggampeta',
+    distance: '14 km via ADB Road',
+    time: 'Same-Day / Next Morning',
+    charge: 'â‚¹50 / Free over â‚¹999',
+    badge: 'Daily Courier',
+    phone: '+91 77998 77544'
+  },
+  pithapuram: {
+    name: 'Pithapuram / Gollaprolu',
+    distance: '24 km',
+    time: 'Next Day Safe Transit',
+    charge: 'â‚¹60 / Free over â‚¹1499',
+    badge: 'Secure Fragile Shipping',
+    phone: '+91 77998 77544'
+  }
+};
+
+// Gallery Items with Real Instagram & Product Images
+const GALLERY_ITEMS = [
+  {
+    title: 'Sri Satyanarayana Swamy Golden Frame',
+    category: 'devotional',
+    badge: 'Annavaram Special',
+    dimensions: '16" Ã— 24" Antique Gold Leaf',
+    image: 'assets/annavaram_frame.jpg',
+    desc: 'Grand gold foil devotional frame crafted for Annavaram pilgrims with red velvet mount.'
+  },
+  {
+    title: 'Custom 3D Rotating LED Photo Lamp',
+    category: 'gifts',
+    badge: 'Instagram Trending',
+    dimensions: '360Â° Motorized Ambient Light',
+    image: 'assets/led_photo_lamp.jpg',
+    desc: 'Trending rotating cylinder lamp with warm LED illumination on a solid wood base.'
+  },
+  {
+    title: 'Illuminated Spotify Song Plaque',
+    category: 'gifts',
+    badge: 'Custom Plaque',
+    dimensions: 'Laser-Engraved Clear Acrylic',
+    image: 'assets/spotify_acrylic.jpg',
+    desc: 'Clear acrylic music plaque with scannable Spotify code, couple photo, and illuminated base.'
+  },
+  {
+    title: 'PicMart Flagship Studio Showroom',
+    category: 'studio',
+    badge: 'Kathipudi 1st Floor',
+    dimensions: 'Showroom & Framing Lab',
+    image: 'assets/showroom.jpg',
+    desc: 'Our flagship studio at 6-10 Main Road, Kathipudi featuring hundreds of moulding profiles.'
+  },
+  {
+    title: 'Telugu Wedding Muhurtham Portrait',
+    category: 'weddings',
+    badge: 'Bespoke Teak',
+    dimensions: '20" Ã— 30" Teak Moulding',
+    image: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80',
+    desc: 'Grand bridal portrait with triple archival mount and anti-glare museum glass.'
+  },
+  {
+    title: 'Designer Backlit Smart LED Mirror',
+    category: 'mirrors',
+    badge: 'Wall Art',
+    dimensions: '24" Ã— 36" Touch Dimmer',
+    image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
+    desc: 'Warm ambient LED backlit wall mirror with bevelled distortion-free Saint-Gobain glass.'
+  },
+  {
+    title: 'Royal Lay-Flat Karizma Wedding Album',
+    category: 'albums',
+    badge: 'Heirloom Velvet',
+    dimensions: '12" Ã— 36" Open Spread',
+    image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80',
+    desc: 'Hand-bound Italian leatherette cover with metallic page gilding and custom briefcase.'
+  },
+  {
+    title: 'Golden Jubilee Family Collage Frame',
+    category: 'collage',
+    badge: 'Multi-Aperture',
+    dimensions: '18" Ã— 24" 9-Window Grid',
+    image: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80',
+    desc: 'Custom multi-window mat board celebrating generations of family warmth.'
+  }
+];
+
+// Initialize on DOM Ready
+document.addEventListener('DOMContentLoaded', () => {
+  initIcons();
+  initTheme();
+  initStudio();
+  initGallery();
+  initDeliveryCalculator();
+  initFaqAccordion();
+  initOrderModal();
+  updateCalculation();
+});
+
+function initIcons() {
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+}
+
+function initTheme() {
+  const themeToggle = document.getElementById('theme-toggle-btn');
+  const isDark = localStorage.getItem('picmart-theme') !== 'light';
+  
+  if (!isDark) {
+    document.body.classList.add('theme-light');
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('theme-light');
+      const lightActive = document.body.classList.contains('theme-light');
+      localStorage.setItem('picmart-theme', lightActive ? 'light' : 'dark');
+      initIcons();
+    });
+  }
+}
+
+function initStudio() {
+  renderSampleThumbnails();
+  renderFrameOptions();
+  renderSizeOptions();
+  renderMatOptions();
+  renderGlazingOptions();
+  setupImageUploader();
+  setupOrientationSwitch();
+  updateStudioCanvas();
+
+  const btnDownload = document.getElementById('btn-download-preview');
+  if (btnDownload) {
+    btnDownload.addEventListener('click', downloadMockup);
+  }
+
+  const btnWhatsApp = document.getElementById('btn-order-whatsapp');
+  if (btnWhatsApp) {
+    btnWhatsApp.addEventListener('click', sendStudioWhatsAppOrder);
+  }
+}
+
+function renderSampleThumbnails() {
+  const container = document.getElementById('sample-photos-row');
+  if (!container) return;
+
+  container.innerHTML = SAMPLE_PHOTOS.map(sample => `
+    <button 
+      class="sample-photo-chip group relative rounded-xl overflow-hidden border-2 transition-all flex-shrink-0 w-20 h-20 ${studioState.currentPhotoUrl === sample.url ? 'border-amber-400 ring-2 ring-amber-400/40' : 'border-[#1b2e4b] hover:border-slate-500'}"
+      data-url="${sample.url}"
+      data-name="${sample.name}"
+      title="${sample.caption}"
+    >
+      <img src="${sample.url}" alt="${sample.name}" class="w-full h-full object-cover transition-transform group-hover:scale-110">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent flex items-end p-1">
+        <span class="text-[9px] font-medium text-white truncate w-full text-center">${sample.name.split(' ')[0]}</span>
+      </div>
+    </button>
+  `).join('');
+
+  container.querySelectorAll('.sample-photo-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      studioState.currentPhotoUrl = btn.getAttribute('data-url');
+      studioState.currentPhotoName = btn.getAttribute('data-name');
+      renderSampleThumbnails();
+      updateStudioCanvas();
+      showToast(`Selected "${studioState.currentPhotoName}"`);
+    });
+  });
+}
+
+function renderFrameOptions() {
+  const container = document.getElementById('frame-options-grid');
+  if (!container) return;
+
+  container.innerHTML = Object.values(FRAME_CATALOG).map(f => {
+    const isSelected = studioState.selectedFrame === f.id;
+    return `
+      <div 
+        class="frame-selector-card p-3 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${isSelected ? 'border-amber-400 bg-amber-400/10 shadow-lg shadow-amber-400/10' : 'border-[#1b2e4b] bg-[#0c1524] hover:border-amber-400/40'}"
+        data-frame-id="${f.id}"
+      >
+        <div class="flex items-center gap-2.5 mb-1.5">
+          <div class="w-5 h-5 rounded-full border border-white/20 shadow" style="background-color: ${f.hex};"></div>
+          <span class="font-semibold text-xs text-slate-200">${f.name}</span>
+        </div>
+        <p class="text-[11px] text-slate-400 line-clamp-2 mb-2">${f.desc}</p>
+        <div class="flex justify-between items-center text-[10px]">
+          <span class="text-amber-400 font-mono font-medium">From â‚¹${f.baseRate}</span>
+          <span class="text-xs ${isSelected ? 'text-amber-400 font-bold' : 'text-slate-500'}">${isSelected ? 'âœ“ Selected' : 'Select'}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  container.querySelectorAll('.frame-selector-card').forEach(card => {
+    card.addEventListener('click', () => {
+      studioState.selectedFrame = card.getAttribute('data-frame-id');
+      renderFrameOptions();
+      updateStudioCanvas();
+      updateCalculation();
+    });
+  });
+}
+
+function renderSizeOptions() {
+  const container = document.getElementById('size-options-grid');
+  if (!container) return;
+
+  container.innerHTML = Object.entries(SIZES).map(([key, s]) => {
+    const isSelected = studioState.selectedSize === key;
+    return `
+      <button 
+        class="size-button py-2.5 px-3 rounded-lg border text-left transition-all ${isSelected ? 'border-amber-400 bg-amber-400/15 text-white shadow-md' : 'border-[#1b2e4b] bg-[#0c1524] text-slate-300 hover:border-slate-600'}"
+        data-size-key="${key}"
+      >
+        <div class="font-medium text-xs text-slate-100">${s.label}</div>
+        <div class="text-[10px] text-amber-400/90 font-mono mt-0.5">Approx. â‚¹${Math.round(FRAME_CATALOG[studioState.selectedFrame].baseRate * s.multiplier + s.printCost)}</div>
+      </button>
+    `;
+  }).join('');
+
+  container.querySelectorAll('.size-button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      studioState.selectedSize = btn.getAttribute('data-size-key');
+      renderSizeOptions();
+      updateStudioCanvas();
+      updateCalculation();
+    });
+  });
+}
+
+function renderMatOptions() {
+  const container = document.getElementById('mat-options-grid');
+  if (!container) return;
+
+  container.innerHTML = Object.values(MAT_OPTIONS).map(m => {
+    const isSelected = studioState.selectedMat === m.id;
+    return `
+      <button 
+        class="mat-button py-2 px-3 rounded-lg border text-xs font-medium flex items-center justify-between transition-all ${isSelected ? 'border-amber-400 bg-amber-400/15 text-white' : 'border-[#1b2e4b] bg-[#0c1524] text-slate-400 hover:border-slate-600'}"
+        data-mat-id="${m.id}"
+      >
+        <span>${m.name}</span>
+        <span class="font-mono text-[10px] text-amber-400">${m.extra > 0 ? `+â‚¹${m.extra}` : 'Included'}</span>
+      </button>
+    `;
+  }).join('');
+
+  container.querySelectorAll('.mat-button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      studioState.selectedMat = btn.getAttribute('data-mat-id');
+      renderMatOptions();
+      updateStudioCanvas();
+      updateCalculation();
+    });
+  });
+}
+
+function renderGlazingOptions() {
+  const container = document.getElementById('glaze-options-grid');
+  if (!container) return;
+
+  container.innerHTML = Object.values(GLAZING_OPTIONS).map(g => {
+    const isSelected = studioState.selectedGlaze === g.id;
+    return `
+      <button 
+        class="glaze-button py-2 px-3 rounded-lg border text-xs font-medium flex items-center justify-between transition-all ${isSelected ? 'border-amber-400 bg-amber-400/15 text-white' : 'border-[#1b2e4b] bg-[#0c1524] text-slate-400 hover:border-slate-600'}"
+        data-glaze-id="${g.id}"
+      >
+        <span>${g.name}</span>
+        <span class="font-mono text-[10px] text-amber-400">+â‚¹${g.extra}</span>
+      </button>
+    `;
+  }).join('');
+
+  container.querySelectorAll('.glaze-button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      studioState.selectedGlaze = btn.getAttribute('data-glaze-id');
+      renderGlazingOptions();
+      updateStudioCanvas();
+      updateCalculation();
+    });
+  });
+}
+
+function setupOrientationSwitch() {
+  const btnPortrait = document.getElementById('btn-orient-portrait');
+  const btnLandscape = document.getElementById('btn-orient-landscape');
+
+  if (btnPortrait && btnLandscape) {
+    btnPortrait.addEventListener('click', () => {
+      studioState.orientation = 'vertical';
+      btnPortrait.classList.add('bg-amber-400', 'text-slate-950');
+      btnPortrait.classList.remove('bg-slate-800', 'text-slate-300');
+      btnLandscape.classList.remove('bg-amber-400', 'text-slate-950');
+      btnLandscape.classList.add('bg-slate-800', 'text-slate-300');
+      updateStudioCanvas();
+    });
+
+    btnLandscape.addEventListener('click', () => {
+      studioState.orientation = 'horizontal';
+      btnLandscape.classList.add('bg-amber-400', 'text-slate-950');
+      btnLandscape.classList.remove('bg-slate-800', 'text-slate-300');
+      btnPortrait.classList.remove('bg-amber-400', 'text-slate-950');
+      btnPortrait.classList.add('bg-slate-800', 'text-slate-300');
+      updateStudioCanvas();
+    });
+  }
+}
+
+function setupImageUploader() {
+  const uploadInput = document.getElementById('studio-file-upload');
+  const dropZone = document.getElementById('studio-dropzone');
+
+  if (!uploadInput) return;
+
+  uploadInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      handleUploadedFile(file);
+    }
+  });
+
+  if (dropZone) {
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('border-amber-400', 'bg-amber-400/10');
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('border-amber-400', 'bg-amber-400/10');
+    });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('border-amber-400', 'bg-amber-400/10');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleUploadedFile(e.dataTransfer.files[0]);
+      }
+    });
+  }
+}
+
+function handleUploadedFile(file) {
+  if (!file.type.startsWith('image/')) {
+    alert('Please upload a valid image file (JPG, PNG, WebP).');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    studioState.currentPhotoUrl = e.target.result;
+    studioState.currentPhotoName = file.name;
+    updateStudioCanvas();
+    showToast(`Loaded "${file.name}" into Framing Studio!`);
+  };
+  reader.readAsDataURL(file);
+}
+
+function updateStudioCanvas() {
+  const frameContainer = document.getElementById('live-frame-stage');
+  const matContainer = document.getElementById('live-mat-stage');
+  const photoElem = document.getElementById('live-photo-preview');
+  const glassOverlay = document.getElementById('live-glass-layer');
+
+  if (!frameContainer || !photoElem) return;
+
+  const frameInfo = FRAME_CATALOG[studioState.selectedFrame];
+  const matInfo = MAT_OPTIONS[studioState.selectedMat];
+  const glazeInfo = GLAZING_OPTIONS[studioState.selectedGlaze];
+  const sizeInfo = SIZES[studioState.selectedSize];
+
+  Object.values(FRAME_CATALOG).forEach(f => {
+    frameContainer.classList.remove(f.borderClass);
+  });
+  frameContainer.classList.add(frameInfo.borderClass);
+
+  const isLandscape = studioState.orientation === 'horizontal';
+  const widthRatio = isLandscape ? Math.max(sizeInfo.w, sizeInfo.h) : Math.min(sizeInfo.w, sizeInfo.h);
+  const heightRatio = isLandscape ? Math.min(sizeInfo.w, sizeInfo.h) : Math.max(sizeInfo.w, sizeInfo.h);
+  frameContainer.style.aspectRatio = `${widthRatio} / ${heightRatio}`;
+
+  if (matContainer) {
+    Object.values(MAT_OPTIONS).forEach(m => {
+      if (m.class) matContainer.classList.remove(m.class);
+    });
+    if (matInfo.id !== 'none') {
+      matContainer.classList.add(matInfo.class);
+      matContainer.style.padding = '22px';
+    } else {
+      matContainer.style.padding = '0px';
+    }
+  }
+
+  if (glassOverlay) {
+    Object.values(GLAZING_OPTIONS).forEach(g => {
+      glassOverlay.classList.remove(g.class);
+    });
+    glassOverlay.classList.add(glazeInfo.class);
+  }
+
+  photoElem.src = studioState.currentPhotoUrl;
+}
+
+function updateCalculation() {
+  const frameInfo = FRAME_CATALOG[studioState.selectedFrame];
+  const sizeInfo = SIZES[studioState.selectedSize];
+  const matInfo = MAT_OPTIONS[studioState.selectedMat];
+  const glazeInfo = GLAZING_OPTIONS[studioState.selectedGlaze];
+
+  const frameCost = Math.round(frameInfo.baseRate * sizeInfo.multiplier);
+  const matCost = matInfo.extra;
+  const glassCost = glazeInfo.extra;
+  const printCost = sizeInfo.printCost;
+  const craftLabor = 150;
+
+  const singleTotal = frameCost + matCost + glassCost + printCost + craftLabor;
+  const grandTotal = singleTotal * studioState.quantity;
+  studioState.totalPrice = grandTotal;
+
+  const elTotal = document.getElementById('studio-price-total');
+  const elBreakdown = document.getElementById('studio-price-breakdown');
+  const elSpecSummary = document.getElementById('studio-specs-summary');
+
+  if (elTotal) {
+    elTotal.textContent = `â‚¹${grandTotal.toLocaleString('en-IN')}`;
+  }
+
+  if (elBreakdown) {
+    elBreakdown.innerHTML = `
+      <div class="flex justify-between py-1 border-b border-slate-800/80">
+        <span class="text-slate-400">Custom Frame Moulding (${frameInfo.name})</span>
+        <span class="text-slate-200 font-mono">â‚¹${frameCost}</span>
+      </div>
+      <div class="flex justify-between py-1 border-b border-slate-800/80">
+        <span class="text-slate-400">Archival Fine Art Print (${sizeInfo.label})</span>
+        <span class="text-slate-200 font-mono">â‚¹${printCost}</span>
+      </div>
+      <div class="flex justify-between py-1 border-b border-slate-800/80">
+        <span class="text-slate-400">Mat Board (${matInfo.name})</span>
+        <span class="text-slate-200 font-mono">${matCost > 0 ? 'â‚¹' + matCost : 'Included'}</span>
+      </div>
+      <div class="flex justify-between py-1 border-b border-slate-800/80">
+        <span class="text-slate-400">Glaze Finish (${glazeInfo.name})</span>
+        <span class="text-slate-200 font-mono">â‚¹${glassCost}</span>
+      </div>
+      <div class="flex justify-between py-1 text-amber-400/90 font-medium">
+        <span>Hardware & Hand-Assembly</span>
+        <span class="font-mono">â‚¹${craftLabor}</span>
+      </div>
+    `;
+  }
+
+  if (elSpecSummary) {
+    elSpecSummary.textContent = `${sizeInfo.label} â€¢ ${frameInfo.name} â€¢ ${matInfo.name} â€¢ ${glazeInfo.name}`;
+  }
+}
+
+function downloadMockup() {
+  const photo = document.getElementById('live-photo-preview');
+  if (!photo) return;
+
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+
+  const targetWidth = 1000;
+  const isLandscape = studioState.orientation === 'horizontal';
+  const sizeInfo = SIZES[studioState.selectedSize];
+  const aspect = isLandscape ? (sizeInfo.h / sizeInfo.w) : (sizeInfo.w / sizeInfo.h);
+  const targetHeight = Math.round(targetWidth / aspect);
+
+  canvas.width = targetWidth;
+  canvas.height = targetHeight;
+
+  ctx.fillStyle = '#070c16';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const frameThickness = 48;
+  const matBorder = studioState.selectedMat !== 'none' ? 44 : 0;
+
+  ctx.fillStyle = FRAME_CATALOG[studioState.selectedFrame].hex;
+  ctx.fillRect(40, 40, canvas.width - 80, canvas.height - 80);
+
+  if (matBorder > 0) {
+    ctx.fillStyle = studioState.selectedMat === 'black' ? '#121822' : (studioState.selectedMat === 'crimson' ? '#4a0d18' : '#f7f5ed');
+    ctx.fillRect(40 + frameThickness, 40 + frameThickness, canvas.width - 80 - (frameThickness * 2), canvas.height - 80 - (frameThickness * 2));
+  }
+
+  const imgAreaX = 40 + frameThickness + matBorder;
+  const imgAreaY = 40 + frameThickness + matBorder;
+  const imgAreaW = canvas.width - (imgAreaX * 2);
+  const imgAreaH = canvas.height - (imgAreaY * 2);
+
+  const imgObj = new Image();
+  imgObj.crossOrigin = 'anonymous';
+  imgObj.onload = () => {
+    ctx.drawImage(imgObj, imgAreaX, imgAreaY, imgAreaW, imgAreaH);
+
+    const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    gradient.addColorStop(0, 'rgba(255, 255, 255, 0.15)');
+    gradient.addColorStop(0.3, 'rgba(255, 255, 255, 0.02)');
+    gradient.addColorStop(0.6, 'transparent');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(imgAreaX, imgAreaY, imgAreaW, imgAreaH);
+
+    ctx.fillStyle = '#d4af37';
+    ctx.font = 'bold 18px "Cinzel", serif';
+    ctx.fillText('PICMART INDIA â€¢ KATHIPUDI | ANNAVARAM | KAKINADA', 60, canvas.height - 18);
+
+    const link = document.createElement('a');
+    link.download = `PicMartIndia-${studioState.selectedFrame}-${Date.now()}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('High-Resolution Frame Mockup downloaded!');
+  };
+  imgObj.src = photo.src;
+}
+
+function sendStudioWhatsAppOrder() {
+  const frameInfo = FRAME_CATALOG[studioState.selectedFrame];
+  const sizeInfo = SIZES[studioState.selectedSize];
+  const matInfo = MAT_OPTIONS[studioState.selectedMat];
+  const glazeInfo = GLAZING_OPTIONS[studioState.selectedGlaze];
+  
+  const branchTarget = studioState.targetBranch === 'annavaram' 
+    ? CONTACT_CHANNELS.annavaram 
+    : CONTACT_CHANNELS.kathipudi;
+
+  const text = 
+`*NEW ORDER FROM PICMART WEBSITE (@picmartindia)*
+--------------------------------------------
+ðŸ“ *Branch Destination:* ${branchTarget.name}
+ðŸ–¼ï¸ *Frame Moulding:* ${frameInfo.name}
+ðŸ“ *Dimensions:* ${sizeInfo.label} (${studioState.orientation.toUpperCase()})
+ðŸŽ¨ *Mat Board:* ${matInfo.name}
+âœ¨ *Glass Finish:* ${glazeInfo.name}
+ðŸ’° *Estimated Price:* â‚¹${studioState.totalPrice.toLocaleString('en-IN')}
+
+ðŸ“¸ *Photo Status:* I have my photo ready to send you here on WhatsApp.
+
+Please confirm order details and delivery!`;
+
+  const encoded = encodeURIComponent(text);
+  const waUrl = `https://wa.me/${branchTarget.rawPhone}?text=${encoded}`;
+  window.open(waUrl, '_blank');
+}
+
+function initGallery() {
+  const grid = document.getElementById('gallery-cards-grid');
+  const filterButtons = document.querySelectorAll('.gallery-filter-btn');
+
+  if (!grid) return;
+
+  function render(category = 'all') {
+    const filtered = category === 'all' 
+      ? GALLERY_ITEMS 
+      : GALLERY_ITEMS.filter(item => item.category === category);
+
+    grid.innerHTML = filtered.map(item => `
+      <div class="gallery-card group relative bg-[#0c1524] rounded-2xl overflow-hidden border border-[#1b2e4b] hover:border-amber-400/50 shadow-xl transition-all cursor-pointer" data-img="${item.image}" data-title="${item.title}" data-desc="${item.desc}">
+        <div class="aspect-[4/3] w-full overflow-hidden relative">
+          <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy">
+          <div class="absolute top-3 left-3">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wide bg-black/75 backdrop-blur-md text-amber-300 border border-amber-400/30">${item.badge}</span>
+          </div>
+          <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-[#070c16] via-[#070c16]/50 to-transparent opacity-0 transition-opacity duration-300 flex items-end p-5">
+            <div>
+              <span class="text-xs text-amber-400 font-mono tracking-wider">${item.dimensions}</span>
+              <h4 class="text-base font-bold text-white mt-1">${item.title}</h4>
+              <p class="text-xs text-slate-300 mt-1 line-clamp-2">${item.desc}</p>
+              <div class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400">
+                <span>View Full Quality</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="p-4 border-t border-[#1b2e4b]/70 flex items-center justify-between">
+          <div>
+            <h5 class="text-sm font-semibold text-slate-100 group-hover:text-amber-400 transition-colors">${item.title}</h5>
+            <span class="text-xs text-slate-400">${item.dimensions}</span>
+          </div>
+          <button class="p-2 rounded-lg bg-slate-800 hover:bg-amber-400 hover:text-slate-950 text-slate-300 transition-colors" title="Customize this style">
+            <i data-lucide="sliders" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    `).join('');
+
+    initIcons();
+
+    grid.querySelectorAll('.gallery-card').forEach(card => {
+      card.addEventListener('click', () => {
+        openLightbox(
+          card.getAttribute('data-img'),
+          card.getAttribute('data-title'),
+          card.getAttribute('data-desc')
+        );
+      });
+    });
+  }
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach(b => {
+        b.classList.remove('bg-amber-400', 'text-slate-950', 'font-semibold');
+        b.classList.add('bg-[#0c1524]', 'text-slate-300');
+      });
+      btn.classList.add('bg-amber-400', 'text-slate-950', 'font-semibold');
+      btn.classList.remove('bg-[#0c1524]', 'text-slate-300');
+
+      render(btn.getAttribute('data-category'));
+    });
+  });
+
+  render('all');
+}
+
+function openLightbox(imgUrl, title, desc) {
+  const modal = document.getElementById('lightbox-modal');
+  const imgElem = document.getElementById('lightbox-img');
+  const titleElem = document.getElementById('lightbox-title');
+  const descElem = document.getElementById('lightbox-desc');
+
+  if (!modal) return;
+
+  imgElem.src = imgUrl;
+  titleElem.textContent = title;
+  descElem.textContent = desc;
+
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  const modal = document.getElementById('lightbox-modal');
+  if (modal) {
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+}
+
+function initDeliveryCalculator() {
+  const selector = document.getElementById('delivery-zone-select');
+  const resultCard = document.getElementById('delivery-zone-result');
+
+  if (!selector || !resultCard) return;
+
+  selector.innerHTML = Object.entries(DELIVERY_ZONES).map(([key, zone]) => `
+    <option value="${key}">${zone.name}</option>
+  `).join('');
+
+  function updateZone(key) {
+    const zone = DELIVERY_ZONES[key] || DELIVERY_ZONES.kathipudi;
+    resultCard.innerHTML = `
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400/20 text-amber-300 border border-amber-400/30 mb-2">${zone.badge}</span>
+          <h4 class="text-lg font-bold text-white">${zone.name}</h4>
+          <p class="text-xs text-slate-400 mt-0.5">${zone.distance}</p>
+        </div>
+        <div class="text-right">
+          <span class="text-xs font-semibold text-emerald-400 block">${zone.charge}</span>
+          <span class="text-sm font-bold text-amber-400 block mt-1">${zone.time}</span>
+        </div>
+      </div>
+      <div class="mt-4 pt-4 border-t border-[#1b2e4b] flex items-center justify-between text-xs text-slate-300">
+        <span class="flex items-center gap-1.5">
+          <i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i>
+          Bubble-wrapped & wooden shock-proof packaging
+        </span>
+        <a href="https://wa.me/${zone.phone.replace(/[^0-9]/g, '')}?text=Hello%20PicMart,%20I%20want%20to%20order%20a%20frame%20for%20delivery%20in%20${encodeURIComponent(zone.name)}" target="_blank" class="text-amber-400 hover:underline font-medium">WhatsApp ${zone.name.split(' ')[0]} Branch â†’</a>
+      </div>
+    `;
+    initIcons();
+  }
+
+  selector.addEventListener('change', (e) => {
+    updateZone(e.target.value);
+  });
+
+  updateZone('kathipudi');
+}
+
+function initFaqAccordion() {
+  const faqItems = document.querySelectorAll('.faq-accordion-item');
+  faqItems.forEach(item => {
+    const trigger = item.querySelector('.faq-trigger');
+    const content = item.querySelector('.faq-content');
+    const icon = item.querySelector('.faq-chevron');
+
+    if (trigger && content) {
+      trigger.addEventListener('click', () => {
+        const isOpen = !content.classList.contains('hidden');
+        document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+        document.querySelectorAll('.faq-chevron').forEach(i => i.style.transform = 'rotate(0deg)');
+
+        if (!isOpen) {
+          content.classList.remove('hidden');
+          if (icon) icon.style.transform = 'rotate(180deg)';
+        }
+      });
+    }
+  });
+}
+
+function initOrderModal() {
+  const openButtons = document.querySelectorAll('.btn-open-quote-modal');
+  const modal = document.getElementById('quote-modal');
+  const closeBtn = document.getElementById('btn-close-quote-modal');
+  const form = document.getElementById('quote-inquiry-form');
+
+  if (!modal) return;
+
+  openButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    });
+  }
+
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('modal-cust-name').value;
+      const phone = document.getElementById('modal-cust-phone').value;
+      const branch = document.getElementById('modal-cust-branch').value;
+      const service = document.getElementById('modal-cust-service').value;
+      const message = document.getElementById('modal-cust-message').value;
+
+      const targetRaw = branch === 'annavaram' ? CONTACT_CHANNELS.annavaram.rawPhone : CONTACT_CHANNELS.kathipudi.rawPhone;
+
+      const waMsg = `*INQUIRY FROM PICMART WEBSITE (@picmartindia)*\nName: ${name}\nPhone: ${phone}\nPreferred Branch: ${branch.toUpperCase()}\nProduct / Service: ${service}\nMessage: ${message}`;
+      const waUrl = `https://wa.me/${targetRaw}?text=${encodeURIComponent(waMsg)}`;
+      
+      window.open(waUrl, '_blank');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      showToast('Redirecting to PicMart WhatsApp for instant reply!');
+    });
+  }
+}
+
+function showToast(message) {
+  let toast = document.getElementById('picmart-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'picmart-toast';
+    toast.className = 'fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl bg-[#0c1524] border border-amber-400/50 text-white text-sm shadow-2xl flex items-center gap-3 transition-all duration-300 transform translate-y-10 opacity-0';
+    document.body.appendChild(toast);
+  }
+  toast.innerHTML = `
+    <div class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></div>
+    <span class="font-medium">${message}</span>
+  `;
+  toast.classList.remove('translate-y-10', 'opacity-0');
+  setTimeout(() => {
+    toast.classList.add('translate-y-10', 'opacity-0');
+  }, 3500);
+}
+
+window.closeLightbox = closeLightbox;
+
+</script>
+</body>
+</html>
+

@@ -1,0 +1,217 @@
+/* ==========================================================================
+   PIC MART - KATHIPUDI & ANNAVARAM
+   Luxury Framing & Personalized Gifting Studio
+   Official Logo-Tuned Design System & Realistic Frame Shaders
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Cinzel:wght@600;700;800;900&display=swap');
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-cinzel: 'Cinzel', serif;
+
+  /* Official Brand Palette from Pic Mart Logo */
+  --color-logo-gold-light: #f6e091;
+  --color-logo-gold: #d4af37;
+  --color-logo-gold-deep: #b38728;
+  --color-logo-gold-glow: rgba(212, 175, 55, 0.35);
+
+  --color-navy-deepest: #070c16;
+  --color-navy-dark: #0b1322;
+  --color-navy-card: #101c30;
+  --color-navy-border: #1b2e4b;
+  --color-navy-accent: #1e3a5f;
+
+  --color-wood-teak: #743f16;
+  --color-wood-oak: #c19a6b;
+  --color-wood-rosewood: #4a1521;
+}
+
+/* Light / Dark Mode support */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-navy-deepest);
+  color: #f1f5f9;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body.theme-light {
+  background-color: #f8fafc;
+  color: #0b1322;
+}
+
+body.theme-light .bg-dark-base {
+  background-color: #ffffff;
+}
+body.theme-light .bg-dark-card {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
+body.theme-light .text-muted-custom {
+  color: #475569;
+}
+
+/* Typography */
+.font-serif-title {
+  font-family: var(--font-serif);
+}
+.font-cinzel {
+  font-family: var(--font-cinzel);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-navy-deepest);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-navy-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-logo-gold);
+}
+
+/* Logo Shimmer & Glow Effects */
+.gold-glow {
+  box-shadow: 0 0 35px var(--color-logo-gold-glow);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #fceda6 0%, #d4af37 40%, #b8860b 85%, #926b08 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-border-gradient {
+  border-image: linear-gradient(to right, #d4af37, #fef08a, #b8860b) 1;
+}
+
+.navy-card-gradient {
+  background: linear-gradient(145deg, rgba(16, 28, 48, 0.95) 0%, rgba(11, 19, 34, 0.9) 100%);
+}
+
+/* Ambient Background Blobs */
+.bg-ambient-blob {
+  position: absolute;
+  filter: blur(140px);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+}
+
+/* Realistic Frame Shaders */
+.preview-container {
+  perspective: 1200px;
+  transition: all 0.4s ease;
+}
+
+.frame-canvas-stage {
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 35px rgba(212, 175, 55, 0.15);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  display: inline-block;
+  transform-style: preserve-3d;
+}
+
+/* Frame Styles Simulation */
+.frame-moulding-teak {
+  border: 24px solid #5a3010;
+  border-image: linear-gradient(135deg, #743f16 0%, #4a2409 35%, #8c4e1d 50%, #3e1e07 100%) 24;
+  box-shadow: inset 2px 2px 8px rgba(0, 0, 0, 0.6), inset -2px -2px 6px rgba(255, 255, 255, 0.15), 0 20px 40px rgba(0,0,0,0.6);
+}
+
+.frame-moulding-gold {
+  border: 24px solid #b38728;
+  border-image: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c) 24;
+  box-shadow: inset 3px 3px 10px rgba(80, 50, 0, 0.7), inset -2px -2px 6px rgba(255, 255, 255, 0.5), 0 20px 50px rgba(212, 175, 55, 0.3);
+}
+
+.frame-moulding-black {
+  border: 22px solid #141416;
+  border-image: linear-gradient(135deg, #2a2b30 0%, #111113 40%, #202125 70%, #09090b 100%) 22;
+  box-shadow: inset 1px 1px 4px rgba(255, 255, 255, 0.15), inset -2px -2px 8px rgba(0, 0, 0, 0.8), 0 20px 40px rgba(0,0,0,0.7);
+}
+
+.frame-moulding-acrylic {
+  border: 14px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.25), inset 0 0 15px rgba(255, 255, 255, 0.4), 0 20px 45px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.frame-moulding-oak {
+  border: 22px solid #b89063;
+  border-image: linear-gradient(135deg, #cb9f72 0%, #9e744a 50%, #d8ae81 100%) 22;
+  box-shadow: inset 2px 2px 6px rgba(0, 0, 0, 0.4), inset -1px -1px 4px rgba(255, 255, 255, 0.3), 0 15px 35px rgba(0,0,0,0.5);
+}
+
+.frame-moulding-rosewood {
+  border: 24px solid #3d0c15;
+  border-image: linear-gradient(135deg, #571724 0%, #29060d 45%, #6a1a2b 75%, #24050b 100%) 24;
+  box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.7), inset -2px -2px 6px rgba(255, 215, 215, 0.15), 0 20px 45px rgba(0,0,0,0.6);
+}
+
+/* Glass Reflection Overlay */
+.glass-glaze-glossy {
+  position: relative;
+  overflow: hidden;
+}
+.glass-glaze-glossy::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 150%;
+  height: 150%;
+  background: linear-gradient(125deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.04) 30%, transparent 50%, rgba(255,255,255,0.08) 70%, transparent 100%);
+  pointer-events: none;
+  z-index: 5;
+  transform: rotate(-10deg) translate(-20%, -20%);
+}
+
+.glass-glaze-matte {
+  position: relative;
+  filter: contrast(0.97) brightness(1.02);
+}
+
+/* Mat / Passe-Partout */
+.mat-board {
+  transition: all 0.3s ease;
+  box-shadow: inset 1px 1px 4px rgba(0,0,0,0.35);
+}
+
+.mat-ivory {
+  background-color: #f7f5ed;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.25), inset -1px -1px 3px rgba(255,255,255,0.8);
+}
+.mat-black {
+  background-color: #121822;
+  box-shadow: inset 2px 2px 6px rgba(0,0,0,0.6), inset -1px -1px 2px rgba(255,255,255,0.1);
+}
+.mat-crimson {
+  background-color: #4a0d18;
+  box-shadow: inset 2px 2px 6px rgba(0,0,0,0.5);
+}
+
+/* Gallery Card Hover Effect */
+.gallery-card {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+.gallery-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7);
+}
+.gallery-card:hover .gallery-overlay {
+  opacity: 1;
+}
+
+/* Modal Blur */
+.modal-backdrop-blur {
+  background: rgba(7, 12, 22, 0.88);
+  backdrop-filter: blur(14px);
+}
